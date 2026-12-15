@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>School CCA Event Portal — Teacher & Admin Workspace</title>
+  <title>SBOA PUBLIC SCHOOL, GUWAHATI — CCA Event Portal</title>
   <!-- Tailwind CSS (CDN build is fine for a single-file tool; for a public deployment, compile Tailwind instead) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -80,18 +80,24 @@
         <div class="relative z-10 space-y-6">
           <!-- Crest / Logo -->
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center shadow-lg">
-              <i data-lucide="graduation-cap" class="w-7 h-7 text-brand-300"></i>
+            <div class="w-14 h-14 rounded-2xl bg-white p-1.5 border border-white/30 flex items-center justify-center shadow-lg shrink-0 overflow-hidden">
+              <img data-school-logo="true" src="SBOA_LOGO (1).png" alt="SBOA Public School, Guwahati Logo" class="w-full h-full object-contain" onerror="handleSchoolLogoError(this)" />
+              <svg class="hidden w-full h-full" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SBOA Crest">
+                <circle cx="50" cy="24" r="10" fill="#0b4f9f"/>
+                <path d="M22 32 L50 46 L78 32 L78 42 L50 56 L22 42 Z" fill="#0b4f9f"/>
+                <path d="M22 48 L46 60 L46 96 L22 84 Z" fill="#0b4f9f"/>
+                <path d="M78 48 L54 60 L54 96 L78 84 Z" fill="#0b4f9f"/>
+              </svg>
             </div>
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-brand-300 block">Institutional Workspace</span>
-              <h1 class="text-xl font-bold tracking-tight text-white">CCA Event Portal</h1>
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-snug">SBOA PUBLIC SCHOOL, GUWAHATI</h1>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-300 block">CCA Event Portal</span>
             </div>
           </div>
 
           <div class="space-y-3 pt-2">
             <h2 class="text-2xl sm:text-3xl font-bold leading-snug text-white">
-              Co-Curricular Activity Register &amp; Drive Sync
+              Co-Curricular Activity Register (CCA Event Portal)
             </h2>
             <p class="text-sm text-slate-300 leading-relaxed">
               A centralized academic documentation platform where faculty log event milestones with photographic evidence and administrators manage Google Drive archives.
@@ -147,15 +153,19 @@
       <!-- Right Auth Forms Panel -->
       <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between bg-white">
         <div>
-          <!-- Auth Mode Tabs -->
-          <div class="flex p-1 bg-slate-100 rounded-2xl border border-slate-200 mb-6">
-            <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-brand-700 shadow-sm flex items-center justify-center gap-2 cursor-pointer">
-              <i data-lucide="log-in" class="w-4 h-4"></i>
+          <!-- Auth Mode Tabs (Staff Sign In, Staff Registration, Separate Admin Registration) -->
+          <div class="flex p-1 bg-slate-100 rounded-2xl border border-slate-200 mb-6 gap-1">
+            <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="flex-1 py-2.5 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-white text-brand-700 shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="log-in" class="w-3.5 h-3.5 shrink-0"></i>
               <span>Staff Sign In</span>
             </button>
-            <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-2 cursor-pointer">
-              <i data-lucide="user-plus" class="w-4 h-4"></i>
-              <span>Create Account</span>
+            <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="flex-1 py-2.5 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Staff Registration</span>
+            </button>
+            <button type="button" id="tab-admin-register-btn" onclick="switchAuthTab('admin-register')" class="flex-1 py-2.5 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="shield-plus" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Admin Registration</span>
             </button>
           </div>
 
@@ -205,44 +215,26 @@
               </button>
             </form>
 
-            <!-- One-Click Demo Quick-Login Section -->
+            <!-- Personal Device Instant Access (1-Click) Section -->
             <div class="pt-4 border-t border-slate-100 space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Instant Demo Access (1-Click)</span>
-                <span class="text-[11px] text-slate-400">No typing required</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Instant Access (1-Click)</span>
+                <span class="text-[11px] text-slate-400">Personal device &amp; password verified</span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button type="button" onclick="quickDemoLogin('teacher')" class="p-3 rounded-xl border border-brand-200 bg-brand-50/60 hover:bg-brand-100/70 text-left transition flex items-center gap-3 cursor-pointer group">
-                  <div class="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <i data-lucide="pen-tool" class="w-4 h-4"></i>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold text-slate-900">Sign in as Demo Teacher</div>
-                    <div class="text-[11px] text-slate-600 truncate">Mrs. Ananya Sharma • +91 98640 11223</div>
-                  </div>
-                </button>
-
-                <button type="button" onclick="quickDemoLogin('admin')" class="p-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-left transition flex items-center gap-3 cursor-pointer group">
-                  <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold text-slate-900">Sign in as Demo Admin</div>
-                    <div class="text-[11px] text-slate-600 truncate">Dr. R. K. Goswami • +91 94350 44556</div>
-                  </div>
-                </button>
+              <div id="instant-access-container">
+                <!-- Populated dynamically based on personal device saved teacher profile -->
               </div>
             </div>
           </div>
 
-          <!-- ==================== REGISTRATION FORM ==================== -->
+          <!-- ==================== STAFF REGISTRATION FORM (TEACHERS ONLY) ==================== -->
           <div id="auth-register-panel" class="hidden space-y-4">
             <div>
-              <h3 class="text-xl font-bold text-slate-900">Staff &amp; Admin Registration</h3>
-              <p class="text-xs text-slate-500 mt-1">Create an institutional account to submit CCA reports or administer Google Drive storage.</p>
+              <h3 class="text-xl font-bold text-slate-900">Staff Registration</h3>
+              <p class="text-xs text-slate-500 mt-1">Create your faculty account to submit and preview CCA event reports.</p>
             </div>
 
-            <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-3.5">
+            <form id="register-form" onsubmit="handleStaffRegisterSubmit(event)" class="space-y-3.5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label for="reg-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name (with Title) <span class="text-rose-500">*</span></label>
@@ -262,46 +254,28 @@
                 </div>
 
                 <div>
-                  <label for="reg-dept" class="block text-xs font-semibold text-slate-700 mb-1">Department / Subject <span class="text-rose-500">*</span></label>
-                  <input type="text" id="reg-dept" required placeholder="e.g., Science / Cultural Club" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
+                  <label for="reg-dept" class="block text-xs font-semibold text-slate-700 mb-1">Department <span class="text-rose-500">*</span></label>
+                  <select id="reg-dept" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+                    <option value="">Select Department...</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                    <option value="Teaching">Teaching</option>
+                    <option value="English">English</option>
+                    <option value="Social Studies">Social Studies</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Art And Craft">Art And Craft</option>
+                    <option value="Physical Education">Physical Education</option>
+                    <option value="Music">Music</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Assamese">Assamese</option>
+                    <option value="Dance">Dance</option>
+                    <option value="Pre Primary">Pre Primary</option>
+                    <option value="Non Teaching">Non Teaching</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Sports">Sports</option>
+                  </select>
                 </div>
-              </div>
-
-              <!-- Role Selection -->
-              <div>
-                <span class="block text-xs font-semibold text-slate-700 mb-1.5">Account Role <span class="text-rose-500">*</span></span>
-                <div class="grid grid-cols-2 gap-3">
-                  <label class="cursor-pointer">
-                    <input type="radio" name="reg-role" value="teacher" checked onchange="toggleAdminCodeField('teacher')" class="peer sr-only" />
-                    <div class="p-2.5 rounded-xl border border-slate-300 peer-checked:border-brand-600 peer-checked:bg-brand-50/70 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 flex items-center gap-2.5 transition">
-                      <i data-lucide="pen-tool" class="w-4 h-4 text-brand-600"></i>
-                      <div>
-                        <div class="text-xs font-bold text-slate-900">Teacher / Faculty</div>
-                        <div class="text-[10px] text-slate-500">Submit &amp; preview events</div>
-                      </div>
-                    </div>
-                  </label>
-
-                  <label class="cursor-pointer">
-                    <input type="radio" name="reg-role" value="admin" onchange="toggleAdminCodeField('admin')" class="peer sr-only" />
-                    <div class="p-2.5 rounded-xl border border-slate-300 peer-checked:border-slate-900 peer-checked:bg-slate-100 peer-focus-visible:ring-2 peer-focus-visible:ring-slate-500 flex items-center gap-2.5 transition">
-                      <i data-lucide="shield-check" class="w-4 h-4 text-slate-900"></i>
-                      <div>
-                        <div class="text-xs font-bold text-slate-900">Administrator</div>
-                        <div class="text-[10px] text-slate-500">Full register &amp; Drive config</div>
-                      </div>
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <!-- Admin Access Code (Shown when Administrator is chosen) -->
-              <div id="reg-admin-code-box" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <label for="reg-admin-code" class="text-xs font-bold text-amber-900">Admin Verification Code <span class="text-rose-500">*</span></label>
-                  <span class="text-[11px] text-amber-800">Ask the school office for this code</span>
-                </div>
-                <input type="password" id="reg-admin-code" autocomplete="off" placeholder="Enter institutional admin code" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-mono outline-none" />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -326,16 +300,108 @@
                 </div>
               </div>
 
-              <button type="submit" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+              <button type="submit" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
                 <i data-lucide="user-check" class="w-4 h-4"></i>
-                <span>Create Account &amp; Enter Portal</span>
+                <span>Register as Staff &amp; Enter Portal</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- ==================== SEPARATE ADMIN REGISTRATION PAGE ==================== -->
+          <div id="auth-admin-register-panel" class="hidden space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900">Administrator Registration</h3>
+                <p class="text-xs text-slate-500 mt-1">Dedicated registration portal for authorized school CCA administrators.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider shrink-0">Admin Only</span>
+            </div>
+
+            <form id="admin-register-form" onsubmit="handleAdminRegisterSubmit(event)" class="space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="admin-reg-name" class="block text-xs font-semibold text-slate-700 mb-1">Administrator Full Name <span class="text-rose-500">*</span></label>
+                  <input type="text" id="admin-reg-name" required autocomplete="name" placeholder="e.g., Dr. R. K. Goswami" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
+                </div>
+
+                <div>
+                  <label for="admin-reg-mobile" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number <span class="text-rose-500">*</span></label>
+                  <input type="tel" id="admin-reg-mobile" required autocomplete="tel" placeholder="+91 94350 00000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:ring-2 focus:ring-brand-500 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="admin-reg-email" class="block text-xs font-semibold text-slate-700 mb-1">Institutional Email <span class="text-rose-500">*</span></label>
+                  <input type="email" id="admin-reg-email" required autocomplete="email" placeholder="admin@schoolportal.edu" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
+                </div>
+
+                <div>
+                  <label for="admin-reg-dept" class="block text-xs font-semibold text-slate-700 mb-1">Department <span class="text-rose-500">*</span></label>
+                  <select id="admin-reg-dept" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+                    <option value="">Select Department...</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                    <option value="Teaching">Teaching</option>
+                    <option value="English">English</option>
+                    <option value="Social Studies">Social Studies</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Art And Craft">Art And Craft</option>
+                    <option value="Physical Education">Physical Education</option>
+                    <option value="Music">Music</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Assamese">Assamese</option>
+                    <option value="Dance">Dance</option>
+                    <option value="Pre Primary">Pre Primary</option>
+                    <option value="Non Teaching">Non Teaching</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Sports">Sports</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Admin Verification Code -->
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="admin-reg-code" class="text-xs font-bold text-amber-900">Admin Verification Code <span class="text-rose-500">*</span></label>
+                  <span class="text-[11px] text-amber-800">Authorized school office code required</span>
+                </div>
+                <input type="password" id="admin-reg-code" required autocomplete="off" placeholder="Enter institutional admin code" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-mono outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="admin-reg-password" class="block text-xs font-semibold text-slate-700 mb-1">Password <span class="text-rose-500">*</span></label>
+                  <div class="relative">
+                    <input type="password" id="admin-reg-password" required minlength="6" autocomplete="new-password" placeholder="Min. 6 characters" class="w-full px-3.5 py-2 pr-9 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
+                    <button type="button" aria-label="Show or hide password" onclick="togglePasswordVisibility('admin-reg-password', 'admin-reg-eye-1')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer">
+                      <i data-lucide="eye" id="admin-reg-eye-1" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="admin-reg-confirm-password" class="block text-xs font-semibold text-slate-700 mb-1">Confirm Password <span class="text-rose-500">*</span></label>
+                  <div class="relative">
+                    <input type="password" id="admin-reg-confirm-password" required minlength="6" autocomplete="new-password" placeholder="Re-enter password" class="w-full px-3.5 py-2 pr-9 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
+                    <button type="button" aria-label="Show or hide password" onclick="togglePasswordVisibility('admin-reg-confirm-password', 'admin-reg-eye-2')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer">
+                      <i data-lucide="eye" id="admin-reg-eye-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>Register as Administrator</span>
               </button>
             </form>
           </div>
         </div>
 
         <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-          <span>School CCA Governance System</span>
+          <span>SBOA PUBLIC SCHOOL, GUWAHATI CCA System</span>
           <span id="auth-sync-badge" class="inline-flex items-center gap-1 text-emerald-600 font-medium">
             <i data-lucide="cloud" class="w-3 h-3"></i> Local &amp; Google Cloud Backend Ready
           </span>
@@ -435,6 +501,34 @@
     </div>
   </div>
 
+  <!-- ==================== PERSONAL DEVICE PASSWORD VERIFICATION MODAL ==================== -->
+  <div id="device-verify-modal" role="dialog" aria-modal="true" aria-labelledby="device-verify-title" class="fixed inset-0 z-[60] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-sm w-full overflow-hidden">
+      <div class="px-5 py-4 bg-brand-700 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5 text-brand-200"></i>
+          <h3 id="device-verify-title" class="text-sm font-bold">Verify Device Password</h3>
+        </div>
+        <button type="button" aria-label="Close" onclick="closeDeviceVerifyModal()" class="p-1 rounded-lg text-brand-200 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="handleDeviceVerifySubmit(event)" class="p-5 space-y-4">
+        <div class="text-xs text-slate-600 leading-relaxed">
+          Confirm password for <strong id="device-verify-user-label" class="text-slate-900"></strong> to unlock your personal workspace on this device.
+        </div>
+        <div>
+          <label for="device-verify-password" class="block text-xs font-semibold text-slate-700 mb-1">Account Password <span class="text-rose-500">*</span></label>
+          <input type="password" id="device-verify-password" required autocomplete="current-password" placeholder="Enter your password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeDeviceVerifyModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer">Unlock Workspace</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== AUTHENTICATED APPLICATION SHELL ==================== -->
   <div id="app-shell" class="hidden flex-1 flex flex-col">
 
@@ -446,12 +540,18 @@
           <!-- Brand & Title -->
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+              <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+                <img data-school-logo="true" src="SBOA_LOGO (1).png" alt="SBOA Public School, Guwahati Logo" class="w-full h-full object-contain" onerror="handleSchoolLogoError(this)" />
+                <svg class="hidden w-full h-full" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SBOA Crest">
+                  <circle cx="50" cy="24" r="10" fill="#0b4f9f"/>
+                  <path d="M22 32 L50 46 L78 32 L78 42 L50 56 L22 42 Z" fill="#0b4f9f"/>
+                  <path d="M22 48 L46 60 L46 96 L22 84 Z" fill="#0b4f9f"/>
+                  <path d="M78 48 L54 60 L54 96 L78 84 Z" fill="#0b4f9f"/>
+                </svg>
               </div>
               <div>
-                <h1 class="text-lg font-bold text-slate-900 leading-tight">CCA Event Portal</h1>
-                <p class="text-xs text-slate-500">Co-Curricular Activities Register &amp; Drive Sync</p>
+                <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">SBOA PUBLIC SCHOOL, GUWAHATI</h1>
+                <p class="text-[11px] text-slate-500">Co-Curricular Activity Register (CCA Event Portal)</p>
               </div>
             </div>
 
@@ -491,7 +591,7 @@
                   </span>
                 </div>
                 <div id="nav-user-meta" class="text-[10px] text-slate-500 truncate">
-                  +91 98640 11223 • English &amp; Literary
+                  +91 98640 11223 • English
                 </div>
               </div>
             </div>
@@ -837,7 +937,7 @@
               </div>
             </div>
 
-            <!-- Subfolder Rule -->
+            <!-- Subfolder Rule & Manual School Logo Upload -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label for="drive-subfolder-rule" class="block text-xs font-semibold text-slate-700 mb-1.5">Photo Subfolder Auto-Organization Rule</label>
@@ -848,10 +948,32 @@
                   <option value="Flat Archive (Single Folder)">Flat Archive (Single Folder)</option>
                 </select>
               </div>
-              <div class="flex items-end">
-                <div class="w-full p-3 rounded-xl bg-brand-50/70 border border-brand-100 text-xs text-brand-900 flex items-center gap-2">
-                  <i data-lucide="info" class="w-4 h-4 text-brand-600 shrink-0"></i>
-                  <span>You can paste a full Google Drive folder link (e.g., <code>https://drive.google.com/drive/folders/...</code>) or Folder ID above and switch anytime.</span>
+
+              <!-- Manual School Logo Uploader -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-white border border-slate-300 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img data-school-logo="true" src="SBOA_LOGO (1).png" alt="Logo Preview" class="w-full h-full object-contain" onerror="handleSchoolLogoError(this)" />
+                    <svg class="hidden w-full h-full" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SBOA Crest">
+                      <circle cx="50" cy="24" r="10" fill="#0b4f9f"/>
+                      <path d="M22 32 L50 46 L78 32 L78 42 L50 56 L22 42 Z" fill="#0b4f9f"/>
+                      <path d="M22 48 L46 60 L46 96 L22 84 Z" fill="#0b4f9f"/>
+                      <path d="M78 48 L54 60 L54 96 L78 84 Z" fill="#0b4f9f"/>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-slate-900">School Logo</div>
+                    <div id="school-logo-status" class="text-[11px] text-slate-500 truncate">Default: SBOA_LOGO (1).png</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <label class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer transition shadow-sm">
+                    <span>Upload Logo</span>
+                    <input type="file" id="manual-logo-input" accept="image/*" class="hidden" onchange="handleManualSchoolLogoUpload(this.files)" />
+                  </label>
+                  <button type="button" id="reset-logo-btn" onclick="resetManualSchoolLogo()" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer" title="Reset to default file">
+                    Reset
+                  </button>
                 </div>
               </div>
             </div>
@@ -860,7 +982,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
               <div class="flex flex-wrap items-center gap-2 text-xs">
                 <span class="text-slate-500 font-medium">Quick Switch Folder:</span>
-                <button type="button" onclick="applyFolderPreset('CCA_2026_Master_Archive', '1x9KpL2mN8qR_CCA2026', 'CCA_Register_2026.gsheet')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition cursor-pointer">
+                <button type="button" id="preset-annual-btn" onclick="applyAnnualMasterPreset()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition cursor-pointer">
                   2026 Master Archive
                 </button>
                 <button type="button" onclick="applyFolderPreset('CCA_Term2_Cultural_Sports', '1z7WqP4vT3mB_Term2', 'CCA_Term2_Register.gsheet')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition cursor-pointer">
@@ -1156,19 +1278,27 @@
     const BUILT_IN_GAS_URL = '';
 
     // ==================== STATE & DEFAULT DATA ====================
+    const CURRENT_ARCHIVE_YEAR = new Date().getFullYear();
+    const YEARLY_MASTER_FOLDER = `CCA_${CURRENT_ARCHIVE_YEAR}_Master_Archive`;
+    const YEARLY_MASTER_SHEET = `CCA_Master_Register_${CURRENT_ARCHIVE_YEAR}.gsheet`;
+    const YEARLY_MASTER_FOLDER_ID = `1x9KpL2mN8qR_CCA${CURRENT_ARCHIVE_YEAR}`;
+
     const STORAGE_KEY_ENTRIES = 'cca_portal_entries_v3';
     const STORAGE_KEY_DRIVE = 'cca_portal_drive_config_v3';
     const STORAGE_KEY_USERS = 'cca_portal_users_v3';
     const STORAGE_KEY_SESSION = 'cca_portal_active_session_v3';
+    const STORAGE_KEY_DEVICE_TEACHER = 'cca_portal_device_teacher_v1';
+    const STORAGE_KEY_SCHOOL_LOGO = 'cca_portal_custom_school_logo_v1';
+    const DEFAULT_LOGO_FILENAME = 'SBOA_LOGO (1).png';
     const ADMIN_REGISTRATION_CODE = 'ADMIN2026';
 
     const DEFAULT_DRIVE_CONFIG = {
       mode: 'demo', // 'demo' | 'live'
       accountEmail: 'admin.cca@schoolportal.edu',
-      folderName: 'CCA_2026_Master_Archive',
-      folderId: '1x9KpL2mN8qR_CCA2026',
-      sheetName: 'CCA_Master_Register_2026.gsheet',
-      subfolderRule: 'By Activity Name & Date (e.g., 2026-08-14_Elocution)',
+      folderName: YEARLY_MASTER_FOLDER,
+      folderId: YEARLY_MASTER_FOLDER_ID,
+      sheetName: YEARLY_MASTER_SHEET,
+      subfolderRule: `By Activity Name & Date (e.g., ${CURRENT_ARCHIVE_YEAR}-08-14_Elocution)`,
       gasWebAppUrl: ''
     };
 
@@ -1353,7 +1483,7 @@ function getOrCreateTargetFolder(cfg, entry) {
     try { rootFolder = DriveApp.getFolderById(cleanId); } catch (e) {}
   }
   if (!rootFolder) {
-    var name = cfg.folderName || 'CCA_2026_Master_Archive';
+    var name = cfg.folderName || 'CCA_${CURRENT_ARCHIVE_YEAR}_Master_Archive';
     var existing = DriveApp.getFoldersByName(name);
     rootFolder = existing.hasNext() ? existing.next() : DriveApp.createFolder(name);
   }
@@ -1435,7 +1565,7 @@ function jsonResponse(obj) {
         mobile: '+91 94350 44556',
         name: 'Dr. R. K. Goswami',
         email: 'admin@schoolportal.edu',
-        department: 'Principal & CCA Directorate',
+        department: 'Teaching',
         role: 'admin',
         password: 'password123'
       },
@@ -1444,7 +1574,7 @@ function jsonResponse(obj) {
         mobile: '+91 98640 11223',
         name: 'Mrs. Ananya Sharma',
         email: 'ananya.sharma@schoolportal.edu',
-        department: 'English & Literary Club',
+        department: 'English',
         role: 'teacher',
         password: 'password123'
       },
@@ -1453,7 +1583,7 @@ function jsonResponse(obj) {
         mobile: '+91 97060 77889',
         name: 'Mr. Aniruddha Das',
         email: 'aniruddha.das@schoolportal.edu',
-        department: 'STEM & Robotics Lab',
+        department: 'Computer Science',
         role: 'teacher',
         password: 'password123'
       },
@@ -1462,7 +1592,7 @@ function jsonResponse(obj) {
         mobile: '+91 98540 33445',
         name: 'Ms. Priya Nair',
         email: 'priya.nair@schoolportal.edu',
-        department: 'Performing Arts & Culture',
+        department: 'Dance',
         role: 'teacher',
         password: 'password123'
       }
@@ -1472,8 +1602,8 @@ function jsonResponse(obj) {
       {
         id: 'evt-101',
         slNo: 1,
-        from: '2026-08-14',
-        to: '2026-08-14',
+        from: `${CURRENT_ARCHIVE_YEAR}-08-14`,
+        to: `${CURRENT_ARCHIVE_YEAR}-08-14`,
         name: 'Inter-House Patriotic Elocution & Symposium',
         theme: 'Viksit Bharat & Youth Leadership: Fostering civic responsibility and articulate expression among senior secondary students.',
         type: 'Literary',
@@ -1482,8 +1612,8 @@ function jsonResponse(obj) {
         outcomes: 'Tagore House secured 1st Position; 12 finalists shortlisted for Regional Youth Parliament; full audience engagement.',
         teacher: 'Mrs. Ananya Sharma',
         submittedByEmail: 'ananya.sharma@schoolportal.edu',
-        driveFolder: 'CCA_2026_Master_Archive',
-        syncedAt: '2026-08-14 03:20 PM',
+        driveFolder: YEARLY_MASTER_FOLDER,
+        syncedAt: `${CURRENT_ARCHIVE_YEAR}-08-14 03:20 PM`,
         photos: [
           {
             name: 'elocution_stage_01.jpg',
@@ -1498,8 +1628,8 @@ function jsonResponse(obj) {
       {
         id: 'evt-102',
         slNo: 2,
-        from: '2026-09-05',
-        to: '2026-09-06',
+        from: `${CURRENT_ARCHIVE_YEAR}-09-05`,
+        to: `${CURRENT_ARCHIVE_YEAR}-09-06`,
         name: 'Annual STEM & Robotics Innovation Expo',
         theme: 'Sustainable Smart Cities: Applying IoT, renewable energy, and coding to solve local environmental challenges.',
         type: 'Club',
@@ -1508,8 +1638,8 @@ function jsonResponse(obj) {
         outcomes: '22 working prototypes exhibited; Solar Water Purifier team won Best Innovation Award; visited by 300+ parents.',
         teacher: 'Mr. Aniruddha Das',
         submittedByEmail: 'aniruddha.das@schoolportal.edu',
-        driveFolder: 'CCA_2026_Master_Archive',
-        syncedAt: '2026-09-06 04:45 PM',
+        driveFolder: YEARLY_MASTER_FOLDER,
+        syncedAt: `${CURRENT_ARCHIVE_YEAR}-09-06 04:45 PM`,
         photos: [
           {
             name: 'robotics_expo_01.jpg',
@@ -1528,8 +1658,8 @@ function jsonResponse(obj) {
       {
         id: 'evt-103',
         slNo: 3,
-        from: '2026-10-18',
-        to: '2026-10-19',
+        from: `${CURRENT_ARCHIVE_YEAR}-10-18`,
+        to: `${CURRENT_ARCHIVE_YEAR}-10-19`,
         name: 'Autumn Cultural Fest & Folk Dance Ensemble',
         theme: 'Unity in Diversity: Celebrating indigenous folk traditions, classical music, and regional heritage of India.',
         type: 'Cultural',
@@ -1538,8 +1668,8 @@ function jsonResponse(obj) {
         outcomes: '14 group performances staged; Bihu & Kathak fusion troupe received standing ovation; zero stage delays.',
         teacher: 'Ms. Priya Nair',
         submittedByEmail: 'priya.nair@schoolportal.edu',
-        driveFolder: 'CCA_2026_Master_Archive',
-        syncedAt: '2026-10-19 05:10 PM',
+        driveFolder: YEARLY_MASTER_FOLDER,
+        syncedAt: `${CURRENT_ARCHIVE_YEAR}-10-19 05:10 PM`,
         photos: [
           {
             name: 'cultural_dance_01.jpg',
@@ -1559,11 +1689,13 @@ function jsonResponse(obj) {
     let pendingDriveMode = 'demo'; // mode selected in the Admin panel but not yet saved
     let uploadInProgress = false;
     let confirmResolver = null;
+    let pendingDeviceVerifyUserId = null;
 
     // ==================== INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', async () => {
       lucide.createIcons();
       loadStateFromStorage();
+      applySavedSchoolLogo();
       const gasTextarea = document.getElementById('gas-backend-code');
       if (gasTextarea) gasTextarea.value = GOOGLE_APPS_SCRIPT_TEMPLATE;
 
@@ -1583,6 +1715,7 @@ function jsonResponse(obj) {
       if (ev.key !== 'Escape') return;
       const isOpen = (id) => !document.getElementById(id).classList.contains('hidden');
       if (isOpen('confirm-modal')) return resolveConfirm(false);
+      if (isOpen('device-verify-modal')) return closeDeviceVerifyModal();
       if (isOpen('gallery-modal')) return closeGalleryModal();
       if (isOpen('gas-guide-modal')) return closeGasGuideModal();
       if (isOpen('forgot-modal')) return closeForgotModal();
@@ -1761,6 +1894,15 @@ function jsonResponse(obj) {
         driveConfig = { ...DEFAULT_DRIVE_CONFIG };
       }
 
+      // Automatically roll over annual archive names when the calendar year updates
+      if (/^CCA_\d{4}_Master_Archive$/.test(driveConfig.folderName) && driveConfig.folderName !== YEARLY_MASTER_FOLDER) {
+        driveConfig.folderName = YEARLY_MASTER_FOLDER;
+        driveConfig.folderId = YEARLY_MASTER_FOLDER_ID;
+      }
+      if (/^CCA_Master_Register_\d{4}\.gsheet$/.test(driveConfig.sheetName) && driveConfig.sheetName !== YEARLY_MASTER_SHEET) {
+        driveConfig.sheetName = YEARLY_MASTER_SHEET;
+      }
+
       // A URL built into the file always wins, so every teacher's device connects to the same backend.
       if (isValidGasUrl(BUILT_IN_GAS_URL)) {
         driveConfig.gasWebAppUrl = BUILT_IN_GAS_URL.trim();
@@ -1793,6 +1935,92 @@ function jsonResponse(obj) {
       return entriesSaved;
     }
 
+    // ==================== MANUAL SCHOOL LOGO MANAGEMENT ====================
+    function handleSchoolLogoError(imgEl) {
+      imgEl.onerror = null;
+      imgEl.style.display = 'none';
+      if (imgEl.nextElementSibling) {
+        imgEl.nextElementSibling.classList.remove('hidden');
+      }
+    }
+
+    function applySavedSchoolLogo() {
+      let customLogo = null;
+      try {
+        customLogo = localStorage.getItem(STORAGE_KEY_SCHOOL_LOGO);
+      } catch (e) {}
+
+      const srcToUse = customLogo || DEFAULT_LOGO_FILENAME;
+      document.querySelectorAll('img[data-school-logo="true"]').forEach(img => {
+        img.style.display = '';
+        if (img.nextElementSibling) {
+          img.nextElementSibling.classList.add('hidden');
+        }
+        img.src = srcToUse;
+      });
+
+      const statusEl = document.getElementById('school-logo-status');
+      const resetBtn = document.getElementById('reset-logo-btn');
+      if (statusEl) {
+        statusEl.textContent = customLogo ? 'Custom uploaded school logo active' : `Default: ${DEFAULT_LOGO_FILENAME}`;
+      }
+      if (resetBtn) {
+        if (customLogo) resetBtn.classList.remove('hidden');
+        else resetBtn.classList.add('hidden');
+      }
+    }
+
+    function handleManualSchoolLogoUpload(fileList) {
+      const file = fileList && fileList[0];
+      const inputEl = document.getElementById('manual-logo-input');
+      if (inputEl) inputEl.value = '';
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select a valid image file (PNG, JPG, WebP, or SVG).', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onerror = () => showToast('Could not read the selected logo file.', 'error');
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onerror = () => showToast('Unable to load that image file.', 'error');
+        img.onload = () => {
+          // Resize cleanly to max 300px while preserving PNG transparency
+          const MAX_DIM = 300;
+          const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));
+          const width = Math.max(1, Math.round(img.width * scale));
+          const height = Math.max(1, Math.round(img.height * scale));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/png');
+
+          try {
+            localStorage.setItem(STORAGE_KEY_SCHOOL_LOGO, dataUrl);
+            applySavedSchoolLogo();
+            showToast('School logo updated across the login screen and portal header!', 'success');
+          } catch (e) {
+            showToast('Browser storage full — could not save the school logo.', 'warning');
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetManualSchoolLogo() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_SCHOOL_LOGO);
+      } catch (e) {}
+      applySavedSchoolLogo();
+      showToast(`Reset logo back to "${DEFAULT_LOGO_FILENAME}".`, 'info');
+    }
+
     // ==================== AUTHENTICATION & SESSION LOGIC ====================
     function restoreSessionIfAvailable() {
       try {
@@ -1815,42 +2043,38 @@ function jsonResponse(obj) {
       document.getElementById('auth-gate').classList.remove('hidden');
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('auth-drive-target-label').textContent = driveConfig.folderName;
+      renderInstantAccessCard();
       lucide.createIcons();
     }
 
     function switchAuthTab(tab) {
       const loginPanel = document.getElementById('auth-login-panel');
       const registerPanel = document.getElementById('auth-register-panel');
+      const adminRegisterPanel = document.getElementById('auth-admin-register-panel');
       const loginBtn = document.getElementById('tab-login-btn');
       const registerBtn = document.getElementById('tab-register-btn');
-      const activeCls = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-brand-700 shadow-sm flex items-center justify-center gap-2 cursor-pointer';
-      const idleCls = 'flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-2 cursor-pointer';
+      const adminRegisterBtn = document.getElementById('tab-admin-register-btn');
+      const activeCls = 'flex-1 py-2.5 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-white text-brand-700 shadow-sm flex items-center justify-center gap-1.5 cursor-pointer';
+      const idleCls = 'flex-1 py-2.5 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 cursor-pointer';
+
+      loginPanel.classList.add('hidden');
+      registerPanel.classList.add('hidden');
+      adminRegisterPanel.classList.add('hidden');
+      loginBtn.className = idleCls;
+      registerBtn.className = idleCls;
+      adminRegisterBtn.className = idleCls;
 
       if (tab === 'login') {
         loginPanel.classList.remove('hidden');
-        registerPanel.classList.add('hidden');
         loginBtn.className = activeCls;
-        registerBtn.className = idleCls;
-      } else {
-        loginPanel.classList.add('hidden');
+      } else if (tab === 'register') {
         registerPanel.classList.remove('hidden');
         registerBtn.className = activeCls;
-        loginBtn.className = idleCls;
+      } else {
+        adminRegisterPanel.classList.remove('hidden');
+        adminRegisterBtn.className = activeCls;
       }
       lucide.createIcons();
-    }
-
-    function toggleAdminCodeField(role) {
-      const codeBox = document.getElementById('reg-admin-code-box');
-      const codeInput = document.getElementById('reg-admin-code');
-      if (role === 'admin') {
-        codeBox.classList.remove('hidden');
-        codeInput.setAttribute('required', 'required');
-      } else {
-        codeBox.classList.add('hidden');
-        codeInput.removeAttribute('required');
-        codeInput.value = '';
-      }
     }
 
     function togglePasswordVisibility(inputId, iconId) {
@@ -1913,35 +2137,131 @@ function jsonResponse(obj) {
       }
 
       if (!user) {
-        showToast('Invalid Email/Mobile Number or Password. Try the 1-Click Demo buttons below or register a new account.', 'error');
+        showToast('Invalid Email/Mobile Number or Password. Please verify your credentials or register.', 'error');
         return;
+      }
+
+      if (user.role === 'teacher') {
+        rememberPersonalDeviceTeacher(user);
       }
 
       persistSession(user, remember);
       enterAuthenticatedWorkspace(user, false);
     }
 
-    function quickDemoLogin(role) {
-      const targetUser = usersList.find(u => u.role === role);
-      if (!targetUser) return;
-      persistSession(targetUser, true);
-      enterAuthenticatedWorkspace(targetUser, false);
+    // Stores the teacher's profile on their personal device after a verified password sign-in.
+    function rememberPersonalDeviceTeacher(user) {
+      if (!user || user.role !== 'teacher') return;
+      try {
+        localStorage.setItem(STORAGE_KEY_DEVICE_TEACHER, JSON.stringify({
+          id: user.id,
+          name: user.name,
+          mobile: user.mobile,
+          department: user.department
+        }));
+      } catch (e) {}
     }
 
-    async function handleRegisterSubmit(event) {
+    function getPersonalDeviceTeacher() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DEVICE_TEACHER);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return usersList.find(u => u.id === parsed.id && u.role === 'teacher') || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function forgetPersonalDeviceTeacher() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_DEVICE_TEACHER);
+      } catch (e) {}
+      renderInstantAccessCard();
+      lucide.createIcons();
+      showToast('Removed saved teacher shortcut from this device.', 'info');
+    }
+
+    function renderInstantAccessCard() {
+      const container = document.getElementById('instant-access-container');
+      if (!container) return;
+      const savedTeacher = getPersonalDeviceTeacher();
+
+      if (!savedTeacher) {
+        container.innerHTML = `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/80 text-xs text-slate-600 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+              <i data-lucide="smartphone" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-slate-800">No personal teacher profile linked to this device yet</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Sign in once with your password (or complete Staff Registration) to enable 1-click access on your personal device.</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="p-3 rounded-xl border border-brand-200 bg-brand-50/60 flex items-center justify-between gap-2">
+          <button type="button" onclick="openDeviceVerifyModal('${escapeHtml(savedTeacher.id)}')" class="flex-1 text-left flex items-center gap-3 cursor-pointer group min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+              <i data-lucide="user-check" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 truncate">Continue as ${escapeHtml(savedTeacher.name)}</div>
+              <div class="text-[11px] text-slate-600 truncate">${escapeHtml(savedTeacher.mobile)} • ${escapeHtml(savedTeacher.department)}</div>
+            </div>
+          </button>
+          <button type="button" onclick="forgetPersonalDeviceTeacher()" title="Unlink this device" aria-label="Unlink this device" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-white transition cursor-pointer shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function openDeviceVerifyModal(userId) {
+      const user = usersList.find(u => u.id === userId && u.role === 'teacher');
+      if (!user) return;
+      pendingDeviceVerifyUserId = user.id;
+      document.getElementById('device-verify-user-label').textContent = `${user.name} (${user.mobile})`;
+      document.getElementById('device-verify-password').value = '';
+      document.getElementById('device-verify-modal').classList.remove('hidden');
+      lucide.createIcons();
+      setTimeout(() => document.getElementById('device-verify-password').focus(), 50);
+    }
+
+    function closeDeviceVerifyModal() {
+      pendingDeviceVerifyUserId = null;
+      document.getElementById('device-verify-modal').classList.add('hidden');
+    }
+
+    function handleDeviceVerifySubmit(event) {
+      event.preventDefault();
+      const enteredPassword = document.getElementById('device-verify-password').value;
+      const user = usersList.find(u => u.id === pendingDeviceVerifyUserId && u.role === 'teacher');
+      if (!user || user.password !== enteredPassword) {
+        showToast('Incorrect password. Access denied to protect your account.', 'error');
+        return;
+      }
+      closeDeviceVerifyModal();
+      persistSession(user, true);
+      enterAuthenticatedWorkspace(user, false);
+    }
+
+    // Staff Registration (Teachers only — no Admin role option)
+    async function handleStaffRegisterSubmit(event) {
       event.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
       const rawMobile = document.getElementById('reg-mobile').value.trim();
       const normalizedMobile = normalizeMobile(rawMobile);
       const email = document.getElementById('reg-email').value.trim().toLowerCase();
       const department = document.getElementById('reg-dept').value.trim();
-      const role = document.querySelector('input[name="reg-role"]:checked').value;
-      const adminCode = document.getElementById('reg-admin-code').value.trim();
       const password = document.getElementById('reg-password').value;
       const confirmPassword = document.getElementById('reg-confirm-password').value;
 
       if (!name || !department) {
-        showToast('Name and Department cannot be blank.', 'error');
+        showToast('Full Name and Department are required.', 'error');
         return;
       }
 
@@ -1955,12 +2275,6 @@ function jsonResponse(obj) {
         return;
       }
 
-      if (role === 'admin' && adminCode !== ADMIN_REGISTRATION_CODE) {
-        showToast('Invalid Admin Verification Code. Please contact the school office.', 'error');
-        return;
-      }
-
-      // Check against the shared staff list too, not just this device.
       if (isLiveCloudActive()) await testAndPullFromCloud(false);
 
       if (usersList.some(u => String(u.email).toLowerCase() === email)) {
@@ -1979,7 +2293,7 @@ function jsonResponse(obj) {
         name,
         email,
         department,
-        role,
+        role: 'teacher',
         password
       };
 
@@ -1992,12 +2306,82 @@ function jsonResponse(obj) {
         });
       }
 
+      rememberPersonalDeviceTeacher(newUser);
       persistSession(newUser, true);
       document.getElementById('register-form').reset();
-      toggleAdminCodeField('teacher');
 
-      showToast(`Account created for ${newUser.name} (${newUser.role.toUpperCase()})!`, 'success');
+      showToast(`Staff account created for ${newUser.name}!`, 'success');
       enterAuthenticatedWorkspace(newUser, false);
+    }
+
+    // Separate Admin Registration Handler
+    async function handleAdminRegisterSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('admin-reg-name').value.trim();
+      const rawMobile = document.getElementById('admin-reg-mobile').value.trim();
+      const normalizedMobile = normalizeMobile(rawMobile);
+      const email = document.getElementById('admin-reg-email').value.trim().toLowerCase();
+      const department = document.getElementById('admin-reg-dept').value.trim();
+      const adminCode = document.getElementById('admin-reg-code').value.trim();
+      const password = document.getElementById('admin-reg-password').value;
+      const confirmPassword = document.getElementById('admin-reg-confirm-password').value;
+
+      if (!name || !department) {
+        showToast('Full Name and Department are required.', 'error');
+        return;
+      }
+
+      if (!/^[6-9]\d{9}$/.test(normalizedMobile)) {
+        showToast('Please enter a valid 10-digit Indian mobile number (starting with 6-9), e.g., +91 94350 00000.', 'error');
+        return;
+      }
+
+      if (adminCode !== ADMIN_REGISTRATION_CODE) {
+        showToast('Invalid Admin Verification Code. Please contact the school office.', 'error');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showToast('Passwords do not match. Please re-enter.', 'error');
+        return;
+      }
+
+      if (isLiveCloudActive()) await testAndPullFromCloud(false);
+
+      if (usersList.some(u => String(u.email).toLowerCase() === email)) {
+        showToast('An account with this email already exists. Please sign in instead.', 'warning');
+        return;
+      }
+
+      if (usersList.some(u => normalizeMobile(u.mobile) === normalizedMobile)) {
+        showToast('This mobile number is already registered to another account.', 'warning');
+        return;
+      }
+
+      const newAdmin = {
+        id: 'usr-' + Date.now(),
+        mobile: formatMobileDisplay(normalizedMobile),
+        name,
+        email,
+        department,
+        role: 'admin',
+        password
+      };
+
+      usersList.push(newAdmin);
+      saveStateToStorage();
+
+      if (isLiveCloudActive()) {
+        callCloudBackend({ action: 'registerUser', user: newAdmin }).catch(() => {
+          showToast('Account saved on this device only — could not reach the school backend.', 'warning');
+        });
+      }
+
+      persistSession(newAdmin, true);
+      document.getElementById('admin-register-form').reset();
+
+      showToast(`Administrator account created for ${newAdmin.name}!`, 'success');
+      enterAuthenticatedWorkspace(newAdmin, false);
     }
 
     function persistSession(user, remember) {
@@ -2131,6 +2515,8 @@ function jsonResponse(obj) {
       document.getElementById('stat-drive-name').textContent = driveConfig.folderName;
       document.getElementById('table-drive-ref').textContent = `${driveConfig.folderName} (${driveConfig.sheetName})`;
       document.getElementById('auth-drive-target-label').textContent = driveConfig.folderName;
+      const presetAnnualBtn = document.getElementById('preset-annual-btn');
+      if (presetAnnualBtn) presetAnnualBtn.textContent = `${CURRENT_ARCHIVE_YEAR} Master Archive`;
 
       // Admin Form Inputs
       document.getElementById('drive-account-email').value = driveConfig.accountEmail;
@@ -2170,6 +2556,10 @@ function jsonResponse(obj) {
       document.getElementById('drive-folder-id').value = folderId;
       document.getElementById('drive-sheet-name').value = sheetName;
       showToast(`Preset loaded: "${folderName}". Click "Update Google Drive Destination" to apply.`, 'info');
+    }
+
+    function applyAnnualMasterPreset() {
+      applyFolderPreset(YEARLY_MASTER_FOLDER, YEARLY_MASTER_FOLDER_ID, YEARLY_MASTER_SHEET);
     }
 
     async function saveDriveSettings(event) {
