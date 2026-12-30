@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SBOA PUBLIC SCHOOL, GUWAHATI — CCA Event Portal</title>
-  <!-- Tailwind CSS (CDN build is fine for a single-file tool; for a public deployment, compile Tailwind instead) -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Lucide Icons (version pinned so a future release cannot rename icons and break the UI) -->
+  <!-- Lucide Icons (pinned version) -->
   <script src="https://unpkg.com/lucide@0.469.0"></script>
 
   <script>
@@ -39,7 +39,6 @@
     }
   </script>
   <style>
-    /* Custom subtle scrollbar for wide register tables */
     .table-scroll::-webkit-scrollbar {
       height: 8px;
       width: 8px;
@@ -65,10 +64,10 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Toast / Message Notification Banner (Replaces alert) -->
+  <!-- Toast Notification Banner -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0" role="status" aria-live="polite"></div>
 
-  <!-- ==================== AUTHENTICATION GATE (LOGIN / REGISTRATION SCREEN) ==================== -->
+  <!-- ==================== AUTHENTICATION GATE ==================== -->
   <div id="auth-gate" class="min-h-screen academic-pattern flex items-center justify-center p-4 sm:p-6 lg:p-8">
     <div class="max-w-5xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-slate-200/80">
 
@@ -132,13 +131,13 @@
               </div>
               <div>
                 <span class="font-semibold text-white block">Role-Based Access Control</span>
-                <span class="text-slate-300">Dedicated faculty submission portal &amp; comprehensive admin audit register.</span>
+                <span class="text-slate-300">Master Admin, Admin &amp; Teacher roles with separated registration flows.</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Active Target Drive Pill on Auth Screen -->
+        <!-- Active Target Drive Pill -->
         <div class="relative z-10 mt-8 pt-5 border-t border-white/15 flex items-center justify-between text-xs">
           <div class="flex items-center gap-2 text-slate-300">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -153,7 +152,7 @@
       <!-- Right Auth Forms Panel -->
       <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between bg-white">
         <div>
-          <!-- Auth Mode Tabs (Staff Sign In, Staff Registration, Separate Admin Registration) -->
+          <!-- Auth Mode Tabs -->
           <div class="flex p-1 bg-slate-100 rounded-2xl border border-slate-200 mb-6 gap-1">
             <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="flex-1 py-2.5 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all bg-white text-brand-700 shadow-sm flex items-center justify-center gap-1.5 cursor-pointer">
               <i data-lucide="log-in" class="w-3.5 h-3.5 shrink-0"></i>
@@ -169,7 +168,7 @@
             </button>
           </div>
 
-          <!-- ==================== LOGIN FORM ==================== -->
+          <!-- LOGIN FORM -->
           <div id="auth-login-panel" class="space-y-5">
             <div>
               <h3 class="text-xl font-bold text-slate-900">Welcome Back</h3>
@@ -206,7 +205,7 @@
                   <input type="checkbox" id="login-remember" checked class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
                   <span>Keep me signed in on this device</span>
                 </label>
-                <span class="text-[11px] text-slate-400">Auto-detects Admin / Teacher role</span>
+                <span class="text-[11px] text-slate-400">Auto-detects role</span>
               </div>
 
               <button type="submit" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
@@ -215,19 +214,17 @@
               </button>
             </form>
 
-            <!-- Personal Device Instant Access (1-Click) Section -->
+            <!-- Personal Device Instant Access -->
             <div class="pt-4 border-t border-slate-100 space-y-2.5">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Instant Access (1-Click)</span>
                 <span class="text-[11px] text-slate-400">Personal device &amp; password verified</span>
               </div>
-              <div id="instant-access-container">
-                <!-- Populated dynamically based on personal device saved teacher profile -->
-              </div>
+              <div id="instant-access-container"></div>
             </div>
           </div>
 
-          <!-- ==================== STAFF REGISTRATION FORM (TEACHERS ONLY) ==================== -->
+          <!-- STAFF REGISTRATION FORM (TEACHERS ONLY) -->
           <div id="auth-register-panel" class="hidden space-y-4">
             <div>
               <h3 class="text-xl font-bold text-slate-900">Staff Registration</h3>
@@ -307,7 +304,7 @@
             </form>
           </div>
 
-          <!-- ==================== SEPARATE ADMIN REGISTRATION PAGE ==================== -->
+          <!-- SEPARATE ADMIN REGISTRATION PAGE -->
           <div id="auth-admin-register-panel" class="hidden space-y-4">
             <div class="flex items-start justify-between gap-2">
               <div>
@@ -431,11 +428,11 @@
 
       <div class="p-6 overflow-y-auto space-y-5 flex-1 text-xs text-slate-700">
         <ol class="list-decimal list-inside space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200 leading-relaxed">
-          <li>Open <a href="https://sheets.new" target="_blank" rel="noopener" class="text-brand-600 font-bold underline">sheets.new</a> using your school's Google Account to create a blank Google Sheet (e.g., <strong>CCA_Master_Database_2026</strong>).</li>
+          <li>Open <a href="https://sheets.new" target="_blank" rel="noopener" class="text-brand-600 font-bold underline">sheets.new</a> using your school's Google Account to create a blank Google Sheet.</li>
           <li>In the top menu, click <strong>Extensions &rarr; Apps Script</strong>. Delete any existing code in <code>Code.gs</code> and paste the complete backend script below.</li>
-          <li>Click <strong>Save</strong>, then click <strong>Deploy &rarr; New deployment</strong>. Choose Type: <strong>Web app</strong>, Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>, and click <strong>Deploy</strong>. (If you edit the script later, use <strong>Deploy &rarr; Manage deployments &rarr; New version</strong> so the change goes live.)</li>
-          <li>Authorize permissions when prompted, copy the generated <strong>Web App URL</strong> (ends with <code>/exec</code>), paste it into the Admin's <strong>Apps Script Web App URL</strong> field, and click <strong>Update Google Drive Destination</strong>.</li>
-          <li><strong>Connect teachers' phones:</strong> open this portal's <code>.html</code> file in a text editor, paste the same URL into <code>BUILT_IN_GAS_URL</code> near the top of the script, save, and share that file with staff. Without this step, only the Admin's browser knows the backend address.</li>
+          <li>Click <strong>Save</strong>, then click <strong>Deploy &rarr; New deployment</strong> (Type: <strong>Web app</strong>, Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>). After future edits, use <strong>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version</strong>.</li>
+          <li>Authorize permissions, copy the <strong>Web App URL</strong> (ends with <code>/exec</code>), paste it into the Admin's <strong>Apps Script Web App URL</strong> field, and click <strong>Update Google Drive Destination</strong>.</li>
+          <li><strong>Connect teachers' phones:</strong> paste the same URL into <code>BUILT_IN_GAS_URL</code> near the top of the script before publishing to GitHub Pages.</li>
         </ol>
 
         <div class="space-y-2">
@@ -451,7 +448,7 @@
       </div>
 
       <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between shrink-0">
-        <span class="text-[11px] text-slate-500">100% Free • Stores Staff Accounts, 11-Column CCA Table &amp; Event Photos in Drive</span>
+        <span class="text-[11px] text-slate-500">Stores Staff Accounts, 11-Column CCA Table &amp; Event Photos in Drive</span>
         <button type="button" onclick="closeGasGuideModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer">Done</button>
       </div>
     </div>
@@ -489,7 +486,7 @@
     </div>
   </div>
 
-  <!-- ==================== CONFIRM ACTION MODAL (replaces window.confirm) ==================== -->
+  <!-- ==================== CONFIRM ACTION MODAL ==================== -->
   <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="fixed inset-0 z-[60] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-sm w-full p-5 space-y-4">
       <h3 id="confirm-title" class="text-sm font-bold text-slate-900">Are you sure?</h3>
@@ -524,6 +521,52 @@
         <div class="flex items-center justify-end gap-2 pt-1">
           <button type="button" onclick="closeDeviceVerifyModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Cancel</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer">Unlock Workspace</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MASTER ADMIN ADD / EDIT USER MODAL ==================== -->
+  <div id="master-user-modal" role="dialog" aria-modal="true" aria-labelledby="master-user-modal-title" class="fixed inset-0 z-[65] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h3 id="master-user-modal-title" class="text-sm font-bold">Add Staff / Admin Account</h3>
+        <button type="button" aria-label="Close" onclick="closeMasterUserModal()" class="p-1 rounded-lg text-slate-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="handleMasterUserSave(event)" class="p-5 space-y-3">
+        <input type="hidden" id="mu-id" value="" />
+        <input type="text" id="mu-name" required placeholder="Full Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-brand-500" />
+        <input type="tel" id="mu-mobile" required placeholder="Mobile (+91 98640 00000)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono outline-none focus:ring-2 focus:ring-brand-500" />
+        <input type="email" id="mu-email" required placeholder="Institutional Email" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-brand-500" />
+        <select id="mu-dept" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:ring-2 focus:ring-brand-500">
+          <option value="Mathematics">Mathematics</option>
+          <option value="Science">Science</option>
+          <option value="Teaching">Teaching</option>
+          <option value="English">English</option>
+          <option value="Social Studies">Social Studies</option>
+          <option value="Commerce">Commerce</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Art And Craft">Art And Craft</option>
+          <option value="Physical Education">Physical Education</option>
+          <option value="Music">Music</option>
+          <option value="Computer Science">Computer Science</option>
+          <option value="Assamese">Assamese</option>
+          <option value="Dance">Dance</option>
+          <option value="Pre Primary">Pre Primary</option>
+          <option value="Non Teaching">Non Teaching</option>
+          <option value="Economics">Economics</option>
+          <option value="Sports">Sports</option>
+        </select>
+        <select id="mu-role" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:ring-2 focus:ring-brand-500">
+          <option value="teacher">Teacher (Staff)</option>
+          <option value="admin">Admin</option>
+        </select>
+        <input type="text" id="mu-password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-brand-500" />
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeMasterUserModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer">Save Account</button>
         </div>
       </form>
     </div>
@@ -655,7 +698,6 @@
           <form id="cca-entry-form" onsubmit="handleOpenPreview(event)" class="p-6 space-y-6">
             <input type="hidden" id="editing-entry-id" value="" />
 
-            <!-- Row 1: Sl No, From Date, To Date, Type of CCA -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
                 <label for="field-slno" class="block text-xs font-semibold text-slate-700 mb-1.5">Sl No. <span class="text-rose-500">*</span></label>
@@ -685,7 +727,6 @@
               </div>
             </div>
 
-            <!-- Row 2: Name of Activity & Classes / No. of Student Participate -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
               <div class="lg:col-span-2">
                 <label for="field-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Name of the Activity / Event <span class="text-rose-500">*</span></label>
@@ -698,7 +739,6 @@
               </div>
             </div>
 
-            <!-- Row 3: Theme / Objective & Competencies / Skills Developed -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label for="field-theme" class="block text-xs font-semibold text-slate-700 mb-1.5">Theme / Objective <span class="text-rose-500">*</span></label>
@@ -711,7 +751,6 @@
               </div>
             </div>
 
-            <!-- Row 4: Outcomes / Highlights & Teacher in Charge -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
               <div class="lg:col-span-2">
                 <label for="field-outcomes" class="block text-xs font-semibold text-slate-700 mb-1.5">Outcomes / Highlights <span class="text-rose-500">*</span></label>
@@ -725,7 +764,6 @@
               </div>
             </div>
 
-            <!-- Row 5: Event Photographs Upload -->
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <span class="block text-xs font-semibold text-slate-700">Event Photos (Upload multiple snapshots) <span class="text-rose-500">*</span></span>
@@ -743,11 +781,9 @@
                 </div>
               </div>
 
-              <!-- Uploaded Thumbnails Grid -->
               <div id="form-photo-previews" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 mt-4 hidden"></div>
             </div>
 
-            <!-- Form Footer Action -->
             <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div class="flex items-center gap-2 text-xs text-slate-500">
                 <i data-lucide="eye" class="w-4 h-4 text-brand-600 shrink-0"></i>
@@ -791,19 +827,17 @@
                   <th class="py-3 px-3 w-24 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody id="teacher-table-body" class="divide-y divide-slate-100 text-xs text-slate-700 align-top">
-                <!-- Populated via JS -->
-              </tbody>
+              <tbody id="teacher-table-body" class="divide-y divide-slate-100 text-xs text-slate-700 align-top"></tbody>
             </table>
           </div>
         </div>
 
       </section>
 
-      <!-- ==================== ADMIN VIEW ==================== -->
+      <!-- ==================== ADMIN / MASTER ADMIN VIEW ==================== -->
       <section id="view-admin" class="hidden space-y-6">
 
-        <!-- Admin Top Overview & Quick Actions -->
+        <!-- Overview Stats -->
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center gap-3.5">
             <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
@@ -859,7 +893,7 @@
               </div>
               <div>
                 <h3 class="text-base font-bold">Google Drive Storage &amp; Sync Settings</h3>
-                <p class="text-xs text-slate-300">Set or change the target Google Drive folder &amp; master spreadsheet whenever needed. All teacher uploads automatically route here.</p>
+                <p class="text-xs text-slate-300">Set or change the target Google Drive folder &amp; master spreadsheet whenever needed.</p>
               </div>
             </div>
             <button type="button" onclick="toggleDriveSettingsPanel()" class="text-xs text-slate-300 hover:text-white inline-flex items-center gap-1 self-start sm:self-auto px-3 py-1.5 rounded-lg bg-white/10 cursor-pointer">
@@ -873,7 +907,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200">
               <div>
                 <h4 class="text-sm font-bold text-slate-900">Google Drive &amp; Multi-Device Backend Mode</h4>
-                <p class="text-xs text-slate-500 mt-0.5">Use Local Browser Demo or connect a free Google Apps Script Web App so all teachers &amp; Admin share live data.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Use Local Browser Demo or connect a Google Apps Script Web App so all devices share live data.</p>
               </div>
               <div class="inline-flex p-1 bg-white rounded-xl border border-slate-200 self-start sm:self-auto">
                 <button type="button" id="mode-btn-demo" onclick="setDriveIntegrationMode('demo')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition cursor-pointer">
@@ -885,14 +919,14 @@
               </div>
             </div>
 
-            <!-- Live Google Apps Script Backend URL (Shown when Live Mode is selected) -->
+            <!-- Live Google Apps Script Backend URL -->
             <div id="live-api-fields" class="hidden p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-3">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div class="flex items-start gap-2.5">
                   <i data-lucide="cloud-cog" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
                   <div class="text-xs text-emerald-950">
                     <p class="font-bold">Shared School Backend (Google Apps Script Web App)</p>
-                    <p class="mt-0.5 text-emerald-800">Paste your deployed Google Apps Script Web App URL below. All staff registrations, CCA table rows, and event photos will sync across every teacher's device and your chosen Google Drive folder.</p>
+                    <p class="mt-0.5 text-emerald-800">Paste your deployed Google Apps Script Web App URL below to sync staff accounts, CCA rows, and event photos.</p>
                   </div>
                 </div>
                 <button type="button" onclick="openGasGuideModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shrink-0 shadow-sm cursor-pointer">
@@ -949,10 +983,9 @@
                 </select>
               </div>
 
-              <!-- Manual School Logo Uploader -->
               <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-11 h-11 rounded-xl bg-white border border-slate-300 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                  <div class="w-14 h-14 rounded-xl bg-white border border-slate-300 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
                     <img data-school-logo="true" src="SBOA_LOGO_no_BG.png" alt="Logo Preview" class="w-full h-full object-contain" onerror="handleSchoolLogoError(this)" />
                     <svg class="hidden w-full h-full" viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SBOA Crest">
                       <circle cx="50" cy="24" r="10" fill="#0b4f9f"/>
@@ -1001,7 +1034,7 @@
           </form>
         </div>
 
-        <!-- Admin Workspace Sub-Navigation Tabs (Master Register vs Staff Directory) -->
+        <!-- Admin Workspace Sub-Navigation Tabs -->
         <div class="flex items-center gap-2 border-b border-slate-200 pb-1">
           <button type="button" id="admin-subtab-register" onclick="switchAdminSubtab('register')" class="px-4 py-2.5 rounded-t-xl text-xs font-bold border-b-2 border-brand-600 text-brand-700 bg-white flex items-center gap-2 cursor-pointer">
             <i data-lucide="table-2" class="w-4 h-4"></i>
@@ -1014,10 +1047,8 @@
           </button>
         </div>
 
-        <!-- SUBTAB 1: Master CCA Register Table Card (Admin View) -->
+        <!-- SUBTAB 1: Master CCA Register Table -->
         <div id="admin-panel-register" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-
-          <!-- Table Header & Export Controls -->
           <div class="px-6 py-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
               <div class="flex items-center gap-2">
@@ -1039,7 +1070,6 @@
             </div>
           </div>
 
-          <!-- Search & Filter Bar -->
           <div class="p-4 bg-slate-50/70 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div class="lg:col-span-2 relative">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -1069,7 +1099,6 @@
             </div>
           </div>
 
-          <!-- Exact 11-Column Master Table -->
           <div class="overflow-x-auto table-scroll">
             <table class="w-full text-left border-collapse min-w-[1320px]">
               <thead>
@@ -1088,28 +1117,38 @@
                   <th class="py-3.5 px-3 w-24 text-right">Manage</th>
                 </tr>
               </thead>
-              <tbody id="admin-table-body" class="divide-y divide-slate-100 text-xs text-slate-700 align-top">
-                <!-- Populated via JS -->
-              </tbody>
+              <tbody id="admin-table-body" class="divide-y divide-slate-100 text-xs text-slate-700 align-top"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- SUBTAB 2: Registered Staff Directory (Admin View) -->
+        <!-- SUBTAB 2: Registered Staff Directory -->
         <div id="admin-panel-staff" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="px-6 py-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
               <h3 class="text-base font-bold text-slate-900">Registered Faculty &amp; Administrator Directory</h3>
-              <p class="text-xs text-slate-500">Manage portal roles and view activity submission counts per staff member.</p>
+              <p class="text-xs text-slate-500">View registered accounts. Only the Master Admin can add, edit, delete, or clear staff &amp; admin accounts.</p>
             </div>
-            <div class="relative w-full sm:w-72">
-              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="staff-filter-search" aria-label="Search staff" oninput="renderStaffDirectory()" placeholder="Search name, mobile number, email..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-brand-500 outline-none" />
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="master-admin-staff-controls" class="hidden flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openMasterAddUserModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer">
+                  <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                  <span>Add Staff / Admin</span>
+                </button>
+                <button type="button" onclick="masterClearAllNonMasterUsers()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Clear All Staff</span>
+                </button>
+              </div>
+              <div class="relative w-full sm:w-64">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="staff-filter-search" aria-label="Search staff" oninput="renderStaffDirectory()" placeholder="Search name, mobile, email..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs focus:ring-2 focus:ring-brand-500 outline-none" />
+              </div>
             </div>
           </div>
 
           <div class="overflow-x-auto table-scroll">
-            <table class="w-full text-left border-collapse min-w-[800px]">
+            <table class="w-full text-left border-collapse min-w-[850px]">
               <thead>
                 <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   <th class="py-3 px-4">Mobile Number</th>
@@ -1118,12 +1157,10 @@
                   <th class="py-3 px-4">Department</th>
                   <th class="py-3 px-4">Role</th>
                   <th class="py-3 px-4">CCA Entries</th>
-                  <th class="py-3 px-4 text-right">Role Action</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody id="staff-directory-body" class="divide-y divide-slate-100 text-xs text-slate-700">
-                <!-- Populated via JS -->
-              </tbody>
+              <tbody id="staff-directory-body" class="divide-y divide-slate-100 text-xs text-slate-700"></tbody>
             </table>
           </div>
         </div>
@@ -1134,11 +1171,9 @@
 
   </div>
 
-  <!-- ==================== MANDATORY PREVIEW MODAL (TEACHER BEFORE UPLOAD) ==================== -->
+  <!-- ==================== MANDATORY PREVIEW MODAL ==================== -->
   <div id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-title" class="fixed inset-0 z-40 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-5xl w-full my-auto overflow-hidden flex flex-col max-h-[92vh]">
-
-      <!-- Modal Header -->
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-brand-500/20 text-brand-300 flex items-center justify-center">
@@ -1154,10 +1189,7 @@
         </button>
       </div>
 
-      <!-- Modal Scrollable Content -->
       <div class="p-6 overflow-y-auto space-y-6 flex-1">
-
-        <!-- Target Google Drive Banner -->
         <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
@@ -1174,18 +1206,14 @@
           </span>
         </div>
 
-        <!-- 1. Formatted Event Summary Card Preview -->
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
             <i data-lucide="layout-template" class="w-3.5 h-3.5 text-brand-600"></i>
             <span>1. Event Report Card Preview</span>
           </h4>
-          <div id="preview-summary-card" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-4">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="preview-summary-card" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-4"></div>
         </div>
 
-        <!-- 2. Exact Master Register Table Row Preview -->
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
             <i data-lucide="table" class="w-3.5 h-3.5 text-brand-600"></i>
@@ -1208,14 +1236,11 @@
                   <th class="py-2.5 px-3">Photos</th>
                 </tr>
               </thead>
-              <tbody id="preview-table-row-body" class="text-xs text-slate-800 align-top">
-                <!-- Populated dynamically -->
-              </tbody>
+              <tbody id="preview-table-row-body" class="text-xs text-slate-800 align-top"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- Upload Progress Bar (Hidden until Confirm clicked) -->
         <div id="upload-progress-box" class="hidden p-4 rounded-xl bg-brand-50 border border-brand-200 space-y-2">
           <div class="flex items-center justify-between text-xs font-semibold text-brand-900">
             <span id="upload-status-text" class="flex items-center gap-2">
@@ -1228,10 +1253,8 @@
             <div id="upload-progress-bar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
-
       </div>
 
-      <!-- Modal Footer Actions -->
       <div id="preview-modal-footer" class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
         <button type="button" onclick="closePreviewModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer">
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -1243,7 +1266,6 @@
           <span>Confirm &amp; Upload to Google Drive</span>
         </button>
       </div>
-
     </div>
   </div>
 
@@ -1272,11 +1294,8 @@
 
   <script>
     // ==================== SCHOOL DEPLOYMENT SETTING ====================
-    // After you deploy the Google Apps Script web app (see "Get Apps Script Code" in the Admin panel),
-    // paste its /exec URL here BEFORE sharing this file with teachers. That is how teachers' phones
-    // learn where the shared school backend lives. Leave empty to run in Local Demo Mode.
-   const BUILT_IN_GAS_URL = 'https://script.google.com/macros/s/AKfycbxZcj_htP35aCnzQXF3OUJaE87BFGlpS3nAEN8Dv_teFTV63IADkEPhkdXxZ1Q3Oe1t/exec';
-    
+    const BUILT_IN_GAS_URL = 'https://script.google.com/macros/s/AKfycbxZcj_htP35aCnzQXF3OUJaE87BFGlpS3nAEN8Dv_teFTV63IADkEPhkdXxZ1Q3Oe1t/exec';
+
     // ==================== STATE & DEFAULT DATA ====================
     const CURRENT_ARCHIVE_YEAR = new Date().getFullYear();
     const YEARLY_MASTER_FOLDER = `CCA_${CURRENT_ARCHIVE_YEAR}_Master_Archive`;
@@ -1293,7 +1312,7 @@
     const ADMIN_REGISTRATION_CODE = 'ADMIN2026';
 
     const DEFAULT_DRIVE_CONFIG = {
-      mode: 'demo', // 'demo' | 'live'
+      mode: 'demo',
       accountEmail: 'admin.cca@schoolportal.edu',
       folderName: YEARLY_MASTER_FOLDER,
       folderId: YEARLY_MASTER_FOLDER_ID,
@@ -1324,7 +1343,6 @@ function doPost(e) {
   return handleRequest(payload);
 }
 
-// Writes a row as plain text so Sheets never turns values such as "+91 98640 11223" or "=..." into formulas.
 function writeTextRow(sheet, rowIndex, values) {
   var range = sheet.getRange(rowIndex, 1, 1, values.length);
   range.setNumberFormat('@');
@@ -1361,6 +1379,41 @@ function handleRequest(data) {
       return jsonResponse({ status: 'ok' });
     }
 
+    if (data.action === 'updateUser') {
+      var upSheet = ss.getSheetByName(SHEET_USERS);
+      var upRows = upSheet.getDataRange().getValues();
+      var uu = data.user;
+      for (var m = 1; m < upRows.length; m++) {
+        if (String(upRows[m][0]) === String(uu.id)) {
+          writeTextRow(upSheet, m + 1, [uu.id, uu.mobile, uu.name, uu.email, uu.department, uu.role, uu.password]);
+          break;
+        }
+      }
+      return jsonResponse({ status: 'ok' });
+    }
+
+    if (data.action === 'deleteUser') {
+      var duSheet = ss.getSheetByName(SHEET_USERS);
+      var duRows = duSheet.getDataRange().getValues();
+      for (var dIdx = duRows.length - 1; dIdx >= 1; dIdx--) {
+        if (String(duRows[dIdx][0]) === String(data.userId) && String(duRows[dIdx][5]) !== 'master_admin') {
+          duSheet.deleteRow(dIdx + 1);
+        }
+      }
+      return jsonResponse({ status: 'ok' });
+    }
+
+    if (data.action === 'clearNonMasterUsers') {
+      var cSheet = ss.getSheetByName(SHEET_USERS);
+      var cRows = cSheet.getDataRange().getValues();
+      for (var c = cRows.length - 1; c >= 1; c--) {
+        if (String(cRows[c][5]) !== 'master_admin') {
+          cSheet.deleteRow(c + 1);
+        }
+      }
+      return jsonResponse({ status: 'ok' });
+    }
+
     if (data.action === 'updateUserRole') {
       var uSheet = ss.getSheetByName(SHEET_USERS);
       var rows = uSheet.getDataRange().getValues();
@@ -1392,7 +1445,6 @@ function handleRequest(data) {
       var savedPhotos = [];
       var inPhotos = entry.photos || [];
 
-      // Save each base64 photo directly into Google Drive
       for (var k = 0; k < inPhotos.length; k++) {
         var ph = inPhotos[k];
         if (ph.url && ph.url.indexOf('data:image') === 0) {
@@ -1402,8 +1454,6 @@ function handleRequest(data) {
           var blob = Utilities.newBlob(bytes, mime, ph.name || ('CCA_Photo_' + (k + 1) + '.jpg'));
           var file = targetFolder.createFile(blob);
           try {
-            // Needed so the portal can display the image. Some school (Workspace) domains block
-            // link sharing; in that case the file is still saved, just not publicly viewable.
             file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
           } catch (shareErr) {}
           savedPhotos.push({
@@ -1559,15 +1609,16 @@ function jsonResponse(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }`;
 
+    // Single Master Admin Account + Sample Users
     const DEFAULT_USERS = [
       {
-        id: 'usr-admin-1',
-        mobile: '+91 94350 44556',
-        name: 'Dr. R. K. Goswami',
-        email: 'admin@schoolportal.edu',
-        department: 'Teaching',
-        role: 'admin',
-        password: 'password123'
+        id: 'anid-master-1',
+        mobile: '+91 99574 77207',
+        name: 'Aniruddha Das',
+        email: 'aniruddha@sboaschool.edu.in',
+        department: 'Computer Science',
+        role: 'master_admin',
+        password: 'Password@123'
       },
       {
         id: 'usr-tch-1',
@@ -1682,14 +1733,23 @@ function jsonResponse(obj) {
     let entries = [];
     let driveConfig = { ...DEFAULT_DRIVE_CONFIG };
     let usersList = [];
-    let currentUser = null; // Authenticated user object
-    let formUploadedPhotos = []; // Array of { name, url }
+    let currentUser = null;
+    let formUploadedPhotos = [];
     let pendingDraftEntry = null;
     let drivePanelExpanded = true;
-    let pendingDriveMode = 'demo'; // mode selected in the Admin panel but not yet saved
+    let pendingDriveMode = 'demo';
     let uploadInProgress = false;
     let confirmResolver = null;
     let pendingDeviceVerifyUserId = null;
+
+    // ==================== ROLE HELPERS ====================
+    function isMasterAdmin(user = currentUser) {
+      return Boolean(user && user.role === 'master_admin');
+    }
+
+    function isAnyAdmin(user = currentUser) {
+      return Boolean(user && (user.role === 'admin' || user.role === 'master_admin'));
+    }
 
     // ==================== INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', async () => {
@@ -1703,18 +1763,17 @@ function jsonResponse(obj) {
       restoreSessionIfAvailable();
       lucide.createIcons();
 
-      // Pull shared cloud data in the background so the screen never waits on the network.
       if (isLiveCloudActive()) {
         await testAndPullFromCloud(false);
         lucide.createIcons();
       }
     });
 
-    // Close the top-most open dialog with the Escape key.
     document.addEventListener('keydown', (ev) => {
       if (ev.key !== 'Escape') return;
       const isOpen = (id) => !document.getElementById(id).classList.contains('hidden');
       if (isOpen('confirm-modal')) return resolveConfirm(false);
+      if (isOpen('master-user-modal')) return closeMasterUserModal();
       if (isOpen('device-verify-modal')) return closeDeviceVerifyModal();
       if (isOpen('gallery-modal')) return closeGalleryModal();
       if (isOpen('gas-guide-modal')) return closeGasGuideModal();
@@ -1765,7 +1824,6 @@ function jsonResponse(obj) {
       return data;
     }
 
-    // Re-sends entries that could not reach the cloud earlier.
     async function pushPendingEntries() {
       if (!isLiveCloudActive()) return true;
       const pending = entries.filter(e => e.pendingSync);
@@ -1795,7 +1853,7 @@ function jsonResponse(obj) {
         return false;
       }
       if (!isValidGasUrl(targetUrl)) {
-        if (showFeedback) showToast('That does not look like a Google Apps Script Web App URL (it should start with https://script.google.com/ and end with /exec).', 'error');
+        if (showFeedback) showToast('That does not look like a Google Apps Script Web App URL (must start with https://script.google.com/ and end with /exec).', 'error');
         return false;
       }
 
@@ -1808,12 +1866,10 @@ function jsonResponse(obj) {
           throw new Error((data && data.message) || 'Unexpected backend response');
         }
 
-        // Only switch to live mode once the backend has actually answered.
         const cloudConfig = data.config || {};
         driveConfig = { ...driveConfig, ...cloudConfig, mode: 'live', gasWebAppUrl: targetUrl };
 
         if (Array.isArray(data.users) && data.users.length > 0) {
-          // Start from the users already on this device so nobody is lost, then overlay the cloud copy.
           const merged = [...usersList];
           data.users.forEach(cu => {
             const idx = merged.findIndex(m => m.id === cu.id || String(m.email).toLowerCase() === String(cu.email).toLowerCase());
@@ -1826,7 +1882,6 @@ function jsonResponse(obj) {
         if (Array.isArray(data.entries)) {
           const cloudEntries = data.entries.map(normalizeEntry);
           const cloudIds = new Set(cloudEntries.map(e => e.id));
-          // Keep entries that are still waiting to be uploaded instead of wiping them.
           const stillPending = entries.filter(e => e.pendingSync && !cloudIds.has(e.id));
           entries = [...cloudEntries, ...stillPending].sort((a, b) => Number(a.slNo) - Number(b.slNo));
         }
@@ -1837,7 +1892,7 @@ function jsonResponse(obj) {
         if (showFeedback) showToast(`Synced ${entries.length} CCA events & ${usersList.length} staff profiles from Google Cloud!`, 'success');
         return true;
       } catch (err) {
-        showToast('Could not reach the Apps Script backend. Check the URL and that the deployment access is set to "Anyone". Showing data saved on this device.', 'error');
+        showToast('Could not reach the Apps Script backend. Check the URL and deployment access ("Anyone"). Showing local data.', 'error');
       }
       return false;
     }
@@ -1894,7 +1949,6 @@ function jsonResponse(obj) {
         driveConfig = { ...DEFAULT_DRIVE_CONFIG };
       }
 
-      // Automatically roll over annual archive names when the calendar year updates
       if (/^CCA_\d{4}_Master_Archive$/.test(driveConfig.folderName) && driveConfig.folderName !== YEARLY_MASTER_FOLDER) {
         driveConfig.folderName = YEARLY_MASTER_FOLDER;
         driveConfig.folderId = YEARLY_MASTER_FOLDER_ID;
@@ -1903,7 +1957,6 @@ function jsonResponse(obj) {
         driveConfig.sheetName = YEARLY_MASTER_SHEET;
       }
 
-      // A URL built into the file always wins, so every teacher's device connects to the same backend.
       if (isValidGasUrl(BUILT_IN_GAS_URL)) {
         driveConfig.gasWebAppUrl = BUILT_IN_GAS_URL.trim();
         driveConfig.mode = 'live';
@@ -1914,6 +1967,14 @@ function jsonResponse(obj) {
         usersList = savedUsers ? JSON.parse(savedUsers) : [...DEFAULT_USERS];
       } catch (e) {
         usersList = [...DEFAULT_USERS];
+      }
+
+      // Ensure the single Master Admin account always exists with master_admin role
+      const masterIdx = usersList.findIndex(u => u.id === 'anid-master-1' || String(u.email).toLowerCase() === 'aniruddha@sboaschool.edu.in');
+      if (masterIdx >= 0) {
+        usersList[masterIdx].role = 'master_admin';
+      } else {
+        usersList.unshift({ ...DEFAULT_USERS[0] });
       }
     }
 
@@ -1930,7 +1991,7 @@ function jsonResponse(obj) {
       put(STORAGE_KEY_DRIVE, driveConfig);
       put(STORAGE_KEY_USERS, usersList);
       if (!entriesSaved) {
-        showToast('Storage warning: this browser is full of photos. Export a CSV backup and remove old entries, or connect the live Google backend.', 'warning');
+        showToast('Storage warning: browser storage is full of photos. Export CSV or connect the live Google backend.', 'warning');
       }
       return entriesSaved;
     }
@@ -1987,7 +2048,6 @@ function jsonResponse(obj) {
         const img = new Image();
         img.onerror = () => showToast('Unable to load that image file.', 'error');
         img.onload = () => {
-          // Resize cleanly to max 300px while preserving PNG transparency
           const MAX_DIM = 300;
           const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));
           const width = Math.max(1, Math.round(img.width * scale));
@@ -2033,9 +2093,7 @@ function jsonResponse(obj) {
             return;
           }
         }
-      } catch (e) {
-        // Ignore corrupt session
-      }
+      } catch (e) {}
       showAuthGate();
     }
 
@@ -2094,24 +2152,17 @@ function jsonResponse(obj) {
     function normalizeMobile(raw) {
       if (!raw) return '';
       const digits = String(raw).replace(/\D/g, '');
-      if (digits.length === 12 && digits.startsWith('91')) {
-        return digits.slice(2);
-      }
-      if (digits.length === 11 && digits.startsWith('0')) {
-        return digits.slice(1);
-      }
+      if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+      if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
       return digits;
     }
 
     function formatMobileDisplay(raw) {
       const clean = normalizeMobile(raw);
-      if (clean.length === 10) {
-        return `+91 ${clean.slice(0, 5)} ${clean.slice(5)}`;
-      }
+      if (clean.length === 10) return `+91 ${clean.slice(0, 5)} ${clean.slice(5)}`;
       return String(raw || '').trim();
     }
 
-    // Matches an account by e-mail, or by mobile number when the identifier is not an e-mail address.
     function userMatchesIdentifier(u, rawIdentifier) {
       const identifierLower = rawIdentifier.toLowerCase();
       if (rawIdentifier.includes('@')) {
@@ -2131,7 +2182,6 @@ function jsonResponse(obj) {
 
       let user = findUser();
       if (!user && isLiveCloudActive()) {
-        // The account may have been created on another device; refresh from the shared backend first.
         await testAndPullFromCloud(false);
         user = findUser();
       }
@@ -2149,7 +2199,6 @@ function jsonResponse(obj) {
       enterAuthenticatedWorkspace(user, false);
     }
 
-    // Stores the teacher's profile on their personal device after a verified password sign-in.
     function rememberPersonalDeviceTeacher(user) {
       if (!user || user.role !== 'teacher') return;
       try {
@@ -2249,7 +2298,7 @@ function jsonResponse(obj) {
       enterAuthenticatedWorkspace(user, false);
     }
 
-    // Staff Registration (Teachers only — no Admin role option)
+    // Staff Registration (Teachers only)
     async function handleStaffRegisterSubmit(event) {
       event.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
@@ -2264,12 +2313,10 @@ function jsonResponse(obj) {
         showToast('Full Name and Department are required.', 'error');
         return;
       }
-
       if (!/^[6-9]\d{9}$/.test(normalizedMobile)) {
         showToast('Please enter a valid 10-digit Indian mobile number (starting with 6-9), e.g., +91 98640 00000.', 'error');
         return;
       }
-
       if (password !== confirmPassword) {
         showToast('Passwords do not match. Please re-enter.', 'error');
         return;
@@ -2281,7 +2328,6 @@ function jsonResponse(obj) {
         showToast('An account with this email already exists. Please sign in instead.', 'warning');
         return;
       }
-
       if (usersList.some(u => normalizeMobile(u.mobile) === normalizedMobile)) {
         showToast('This mobile number is already registered to another account.', 'warning');
         return;
@@ -2314,7 +2360,7 @@ function jsonResponse(obj) {
       enterAuthenticatedWorkspace(newUser, false);
     }
 
-    // Separate Admin Registration Handler
+    // Separate Admin Registration (regular admin only; master_admin cannot be self-registered)
     async function handleAdminRegisterSubmit(event) {
       event.preventDefault();
       const name = document.getElementById('admin-reg-name').value.trim();
@@ -2330,17 +2376,14 @@ function jsonResponse(obj) {
         showToast('Full Name and Department are required.', 'error');
         return;
       }
-
       if (!/^[6-9]\d{9}$/.test(normalizedMobile)) {
         showToast('Please enter a valid 10-digit Indian mobile number (starting with 6-9), e.g., +91 94350 00000.', 'error');
         return;
       }
-
       if (adminCode !== ADMIN_REGISTRATION_CODE) {
         showToast('Invalid Admin Verification Code. Please contact the school office.', 'error');
         return;
       }
-
       if (password !== confirmPassword) {
         showToast('Passwords do not match. Please re-enter.', 'error');
         return;
@@ -2352,7 +2395,6 @@ function jsonResponse(obj) {
         showToast('An account with this email already exists. Please sign in instead.', 'warning');
         return;
       }
-
       if (usersList.some(u => normalizeMobile(u.mobile) === normalizedMobile)) {
         showToast('This mobile number is already registered to another account.', 'warning');
         return;
@@ -2394,9 +2436,7 @@ function jsonResponse(obj) {
           sessionStorage.setItem(STORAGE_KEY_SESSION, payload);
           localStorage.removeItem(STORAGE_KEY_SESSION);
         }
-      } catch (e) {
-        // Storage blocked (e.g., private mode): the session simply will not survive a reload.
-      }
+      } catch (e) {}
     }
 
     function enterAuthenticatedWorkspace(user, isAutoRestore) {
@@ -2404,7 +2444,6 @@ function jsonResponse(obj) {
       document.getElementById('auth-gate').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
 
-      // Populate Top Bar User Profile
       const initials = user.name
         .replace(/^(Dr\.|Mrs\.|Mr\.|Ms\.)\s*/i, '')
         .split(' ')
@@ -2420,14 +2459,25 @@ function jsonResponse(obj) {
 
       const roleBadge = document.getElementById('nav-user-role-badge');
       const avatarEl = document.getElementById('nav-user-avatar');
+      const masterControls = document.getElementById('master-admin-staff-controls');
 
-      if (user.role === 'admin') {
-        roleBadge.textContent = 'Admin';
-        roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white';
-        avatarEl.className = 'w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0';
+      if (isAnyAdmin(user)) {
+        const isMaster = isMasterAdmin(user);
+        roleBadge.textContent = isMaster ? 'Master Admin' : 'Admin';
+        roleBadge.className = isMaster
+          ? 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500 text-slate-950'
+          : 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-white';
+        avatarEl.className = isMaster
+          ? 'w-7 h-7 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold flex items-center justify-center shrink-0'
+          : 'w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0';
 
         document.getElementById('view-admin').classList.remove('hidden');
         document.getElementById('view-teacher').classList.add('hidden');
+
+        if (masterControls) {
+          if (isMaster) masterControls.classList.remove('hidden');
+          else masterControls.classList.add('hidden');
+        }
       } else {
         roleBadge.textContent = 'Teacher';
         roleBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-100 text-brand-700';
@@ -2435,6 +2485,7 @@ function jsonResponse(obj) {
 
         document.getElementById('view-teacher').classList.remove('hidden');
         document.getElementById('view-admin').classList.add('hidden');
+        if (masterControls) masterControls.classList.add('hidden');
 
         document.getElementById('welcome-teacher-name').textContent = user.name;
         document.getElementById('teacher-submissions-owner').textContent = user.name;
@@ -2447,7 +2498,8 @@ function jsonResponse(obj) {
       window.scrollTo({ top: 0 });
 
       if (!isAutoRestore) {
-        showToast(`Signed in as ${user.name} (${user.role === 'admin' ? 'Administrator' : 'Teacher'})`, 'success');
+        const label = isMasterAdmin(user) ? 'Master Admin' : (user.role === 'admin' ? 'Administrator' : 'Teacher');
+        showToast(`Signed in as ${user.name} (${label})`, 'success');
       }
     }
 
@@ -2463,7 +2515,7 @@ function jsonResponse(obj) {
       showToast('You have been securely logged out.', 'info');
     }
 
-    // Forgot Password Modal
+    // ==================== FORGOT PASSWORD ====================
     function openForgotModal() {
       document.getElementById('forgot-modal').classList.remove('hidden');
       lucide.createIcons();
@@ -2481,7 +2533,6 @@ function jsonResponse(obj) {
       if (isLiveCloudActive()) await testAndPullFromCloud(false);
 
       const userIdx = usersList.findIndex(u => userMatchesIdentifier(u, rawIdentifier));
-
       if (userIdx === -1) {
         showToast('No registered account found with that email or mobile number.', 'error');
         return;
@@ -2500,7 +2551,135 @@ function jsonResponse(obj) {
       showToast('Password updated successfully! You can now sign in with your new password.', 'success');
     }
 
-    // ==================== GOOGLE DRIVE CONFIGURATION (ADMIN) ====================
+    // ==================== MASTER ADMIN STAFF MANAGEMENT ====================
+    function openMasterAddUserModal(userId = '') {
+      if (!isMasterAdmin()) return;
+      const user = userId ? usersList.find(u => u.id === userId) : null;
+      document.getElementById('master-user-modal-title').textContent = user ? `Update Account: ${user.name}` : 'Add Staff / Admin Account';
+      document.getElementById('mu-id').value = user ? user.id : '';
+      document.getElementById('mu-name').value = user ? user.name : '';
+      document.getElementById('mu-mobile').value = user ? user.mobile : '';
+      document.getElementById('mu-email').value = user ? user.email : '';
+      document.getElementById('mu-dept').value = user ? user.department : 'Teaching';
+      document.getElementById('mu-role').value = user && user.role === 'admin' ? 'admin' : 'teacher';
+      document.getElementById('mu-password').value = user ? user.password : '';
+      document.getElementById('master-user-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeMasterUserModal() {
+      document.getElementById('master-user-modal').classList.add('hidden');
+    }
+
+    async function handleMasterUserSave(event) {
+      event.preventDefault();
+      if (!isMasterAdmin()) return;
+      const existingId = document.getElementById('mu-id').value;
+      const normMobile = normalizeMobile(document.getElementById('mu-mobile').value);
+      const email = document.getElementById('mu-email').value.trim().toLowerCase();
+
+      if (!/^[6-9]\d{9}$/.test(normMobile)) {
+        showToast('Please enter a valid 10-digit Indian mobile number.', 'error');
+        return;
+      }
+
+      const payloadUser = {
+        id: existingId || ('usr-' + Date.now()),
+        name: document.getElementById('mu-name').value.trim(),
+        mobile: formatMobileDisplay(normMobile),
+        email,
+        department: document.getElementById('mu-dept').value,
+        role: document.getElementById('mu-role').value,
+        password: document.getElementById('mu-password').value
+      };
+
+      if (existingId) {
+        const idx = usersList.findIndex(u => u.id === existingId);
+        if (idx >= 0) usersList[idx] = payloadUser;
+      } else {
+        if (usersList.some(u => String(u.email).toLowerCase() === email)) {
+          showToast('Email is already registered.', 'warning');
+          return;
+        }
+        usersList.push(payloadUser);
+      }
+
+      saveStateToStorage();
+      if (isLiveCloudActive()) {
+        await callCloudBackend({ action: existingId ? 'updateUser' : 'registerUser', user: payloadUser }).catch(() => {
+          showToast('Saved locally — could not sync with the school backend.', 'warning');
+        });
+      }
+      closeMasterUserModal();
+      renderTables();
+      showToast(existingId ? `Updated ${payloadUser.name}.` : `Added ${payloadUser.name}.`, 'success');
+    }
+
+    async function masterDeleteUser(userId) {
+      if (!isMasterAdmin()) return;
+      const target = usersList.find(u => u.id === userId);
+      if (!target || target.role === 'master_admin') return;
+      const ok = await askConfirm('Delete account?', `Permanently delete ${target.name} (${target.role})?`, 'Delete');
+      if (!ok) return;
+
+      usersList = usersList.filter(u => u.id !== userId);
+      saveStateToStorage();
+      if (isLiveCloudActive()) {
+        await callCloudBackend({ action: 'deleteUser', userId }).catch(() => {
+          showToast('Deleted locally — could not reach the school backend.', 'warning');
+        });
+      }
+      renderTables();
+      showToast(`Deleted ${target.name}.`, 'info');
+    }
+
+    async function masterClearAllNonMasterUsers() {
+      if (!isMasterAdmin()) return;
+      const ok = await askConfirm(
+        'Clear ALL staff & admin accounts?',
+        'This will delete every registered Staff and regular Admin account. Only your single Master Admin account will remain.',
+        'Clear All'
+      );
+      if (!ok) return;
+
+      usersList = usersList.filter(u => u.role === 'master_admin');
+      saveStateToStorage();
+      if (isLiveCloudActive()) {
+        await callCloudBackend({ action: 'clearNonMasterUsers' }).catch(() => {
+          showToast('Cleared locally — could not reach the school backend.', 'warning');
+        });
+      }
+      renderTables();
+      showToast('All staff and regular admin accounts cleared.', 'success');
+    }
+
+    async function toggleUserRole(userId) {
+      if (!isMasterAdmin()) return;
+      const idx = usersList.findIndex(u => u.id === userId);
+      if (idx === -1) return;
+      const user = usersList[idx];
+      if (user.role === 'master_admin') return;
+      const newRole = user.role === 'admin' ? 'teacher' : 'admin';
+
+      const ok = await askConfirm(
+        'Change staff role?',
+        `${user.name} will become ${newRole === 'admin' ? 'an Administrator with full register and Drive control' : 'a Teacher with submission access only'}.`,
+        'Change Role'
+      );
+      if (!ok) return;
+
+      user.role = newRole;
+      saveStateToStorage();
+      if (isLiveCloudActive()) {
+        callCloudBackend({ action: 'updateUserRole', userId, role: newRole }).catch(() => {
+          showToast('Role changed on this device only — could not reach the school backend.', 'warning');
+        });
+      }
+      renderStaffDirectory();
+      showToast(`Updated ${user.name}'s role to ${newRole.toUpperCase()}.`, 'success');
+    }
+
+    // ==================== GOOGLE DRIVE CONFIGURATION ====================
     function extractFolderId(val) {
       const raw = String(val || '').trim();
       const match = raw.match(/folders\/([a-zA-Z0-9_-]+)/);
@@ -2518,7 +2697,6 @@ function jsonResponse(obj) {
       const presetAnnualBtn = document.getElementById('preset-annual-btn');
       if (presetAnnualBtn) presetAnnualBtn.textContent = `${CURRENT_ARCHIVE_YEAR} Master Archive`;
 
-      // Admin Form Inputs
       document.getElementById('drive-account-email').value = driveConfig.accountEmail;
       document.getElementById('drive-folder-name').value = driveConfig.folderName;
       document.getElementById('drive-folder-id').value = driveConfig.folderId;
@@ -2531,7 +2709,6 @@ function jsonResponse(obj) {
       setDriveIntegrationMode(driveConfig.mode);
     }
 
-    // Only changes what the panel shows; the mode is applied when the admin clicks "Update Google Drive Destination".
     function setDriveIntegrationMode(mode) {
       pendingDriveMode = mode === 'live' ? 'live' : 'demo';
       const btnDemo = document.getElementById('mode-btn-demo');
@@ -2564,7 +2741,6 @@ function jsonResponse(obj) {
 
     async function saveDriveSettings(event) {
       event.preventDefault();
-
       const gasUrlEl = document.getElementById('drive-gas-url');
       const gasUrl = gasUrlEl ? gasUrlEl.value.trim() : driveConfig.gasWebAppUrl;
       if (gasUrl && !isValidGasUrl(gasUrl)) {
@@ -2596,7 +2772,7 @@ function jsonResponse(obj) {
         }
         return;
       }
-      showToast(`Google Drive target updated to "${driveConfig.folderName}". All teacher uploads will now route here.`, 'success');
+      showToast(`Google Drive target updated to "${driveConfig.folderName}".`, 'success');
     }
 
     function toggleDriveSettingsPanel() {
@@ -2641,7 +2817,6 @@ function jsonResponse(obj) {
     }
 
     // ==================== TEACHER FORM & PHOTO HANDLING ====================
-    // Local calendar date (toISOString() is UTC and would show "yesterday" in India before 5:30 AM).
     function todayLocalISO() {
       const d = new Date();
       const mm = String(d.getMonth() + 1).padStart(2, '0');
@@ -2669,7 +2844,6 @@ function jsonResponse(obj) {
       renderFormPhotoPreviews();
     }
 
-    // Drag and Drop support on drop-zone
     const dropZone = document.getElementById('drop-zone');
     ['dragenter', 'dragover'].forEach(evtName => {
       dropZone.addEventListener(evtName, (e) => {
@@ -2691,7 +2865,6 @@ function jsonResponse(obj) {
 
     function handlePhotoFiles(fileList) {
       const files = Array.from(fileList || []);
-      // Clear the input so choosing the same file again still fires a change event.
       const inputEl = document.getElementById('field-photos');
       if (inputEl) inputEl.value = '';
       if (!files.length) return;
@@ -2705,9 +2878,8 @@ function jsonResponse(obj) {
         reader.onerror = () => showToast(`Could not read "${file.name}".`, 'error');
         reader.onload = (ev) => {
           const img = new Image();
-          img.onerror = () => showToast(`"${file.name}" could not be opened. Please use a JPG, PNG or WebP image.`, 'error');
+          img.onerror = () => showToast(`"${file.name}" could not be opened. Please use JPG, PNG or WebP.`, 'error');
           img.onload = () => {
-            // Scale so the longest side is at most 900px (works for portrait and landscape photos).
             const MAX_DIM = 900;
             const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));
             const width = Math.max(1, Math.round(img.width * scale));
@@ -2717,7 +2889,6 @@ function jsonResponse(obj) {
             canvas.width = width;
             canvas.height = height;
             const ctx = canvas.getContext('2d');
-            // White backdrop so transparent PNGs do not turn black when saved as JPEG.
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, width, height);
             ctx.drawImage(img, 0, 0, width, height);
@@ -2828,9 +2999,7 @@ function jsonResponse(obj) {
       document.getElementById('confirm-upload-btn').disabled = false;
       document.getElementById('confirm-upload-btn').classList.remove('opacity-50', 'pointer-events-none');
 
-      // 1. Summary Card Preview
-      const cardContainer = document.getElementById('preview-summary-card');
-      cardContainer.innerHTML = `
+      document.getElementById('preview-summary-card').innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
@@ -2877,7 +3046,6 @@ function jsonResponse(obj) {
         </div>
       `;
 
-      // 2. Exact Master Table Row Preview
       document.getElementById('preview-table-row-body').innerHTML = `
         <tr>
           <td class="py-3 px-3 font-bold text-slate-900">${entry.slNo}</td>
@@ -2901,7 +3069,7 @@ function jsonResponse(obj) {
     }
 
     function closePreviewModal() {
-      if (uploadInProgress) return; // do not let the dialog vanish mid-upload
+      if (uploadInProgress) return;
       document.getElementById('preview-modal').classList.add('hidden');
     }
 
@@ -2940,7 +3108,7 @@ function jsonResponse(obj) {
         let finalEntry = draft;
 
         await setProgress(25, live ? `Authenticating with Google Drive (${driveConfig.accountEmail})...` : 'Demo mode: preparing entry...');
-        await setProgress(55, live ? `Uploading ${draft.photos.length} photo(s) to folder "${driveConfig.folderName}"...` : 'Demo mode: saving photos in this browser (no real Drive upload)...');
+        await setProgress(55, live ? `Uploading ${draft.photos.length} photo(s) to folder "${driveConfig.folderName}"...` : 'Demo mode: saving photos in this browser...');
 
         if (live) {
           try {
@@ -2956,11 +3124,9 @@ function jsonResponse(obj) {
         await setProgress(85, live ? `Appending Sl No. #${draft.slNo} row to "${driveConfig.sheetName}"...` : `Adding Sl No. #${draft.slNo} to the local register...`);
 
         const existingIdx = entries.findIndex(e => e.id === finalEntry.id);
-        if (existingIdx >= 0) {
-          entries[existingIdx] = finalEntry;
-        } else {
-          entries.push(finalEntry);
-        }
+        if (existingIdx >= 0) entries[existingIdx] = finalEntry;
+        else entries.push(finalEntry);
+
         entries.sort((a, b) => Number(a.slNo) - Number(b.slNo));
         const persisted = saveStateToStorage();
 
@@ -2969,17 +3135,20 @@ function jsonResponse(obj) {
         } else if (live) {
           await setProgress(100, 'Sync complete! Photos and register row are in Google Drive / Sheets.', 'done');
         } else {
-          await setProgress(100, 'Saved (Local Demo Mode — not sent to Google Drive).', 'done');
+          await setProgress(100, 'Saved (Local Demo Mode).', 'done');
         }
 
         closePreviewModalForce();
         resetEntryForm();
+        if (isAnyAdmin()) {
+          document.getElementById('view-teacher').classList.add('hidden');
+        }
         renderTables();
 
         if (live && !savedToCloud) {
-          showToast(`"${finalEntry.name}" is saved on this device but NOT yet in Google Drive. It will be retried the next time the portal syncs.`, 'warning');
+          showToast(`"${finalEntry.name}" saved locally. It will retry syncing automatically.`, 'warning');
         } else if (live) {
-          showToast(`Activity "${finalEntry.name}" & ${finalEntry.photos.length} photos uploaded to Google Drive (${driveConfig.folderName})!`, 'success');
+          showToast(`Activity "${finalEntry.name}" & ${finalEntry.photos.length} photos uploaded to Google Drive!`, 'success');
         } else if (persisted) {
           showToast(`Activity "${finalEntry.name}" saved in Local Demo Mode.`, 'success');
         }
@@ -2998,7 +3167,7 @@ function jsonResponse(obj) {
       document.getElementById('preview-modal').classList.add('hidden');
     }
 
-    // ==================== RENDER MASTER, TEACHER & STAFF TABLES ====================
+    // ==================== RENDER TABLES ====================
     function renderTables() {
       if (!currentUser) return;
       if (currentUser.role === 'teacher') {
@@ -3101,6 +3270,27 @@ function jsonResponse(obj) {
         ).length;
 
         const isSelf = currentUser && currentUser.id === u.id;
+        const isMasterTarget = u.role === 'master_admin';
+
+        const roleBadgeCls = isMasterTarget
+          ? 'bg-amber-500 text-slate-950'
+          : (u.role === 'admin' ? 'bg-slate-900 text-white' : 'bg-brand-50 text-brand-700 border border-brand-200');
+        const roleLabel = isMasterTarget ? 'MASTER ADMIN' : u.role.toUpperCase();
+
+        const actionsHtml = isMasterTarget
+          ? '<span class="text-[11px] font-semibold text-amber-700">Master Account</span>'
+          : (!isMasterAdmin()
+              ? '<span class="text-[11px] text-slate-400">View Only</span>'
+              : `
+                <div class="inline-flex items-center gap-1">
+                  <button type="button" onclick="openMasterAddUserModal('${u.id}')" class="px-2 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 cursor-pointer">Edit</button>
+                  <button type="button" onclick="toggleUserRole('${u.id}')" class="px-2 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 cursor-pointer">
+                    Make ${u.role === 'admin' ? 'Staff' : 'Admin'}
+                  </button>
+                  <button type="button" onclick="masterDeleteUser('${u.id}')" class="px-2 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-[11px] font-semibold text-rose-700 cursor-pointer">Delete</button>
+                </div>
+              `);
+
         return `
           <tr class="hover:bg-slate-50">
             <td class="py-3 px-4 font-mono font-semibold text-slate-700 whitespace-nowrap">${escapeHtml(u.mobile)}</td>
@@ -3111,45 +3301,15 @@ function jsonResponse(obj) {
             <td class="py-3 px-4 text-slate-600">${escapeHtml(u.email)}</td>
             <td class="py-3 px-4 text-slate-600">${escapeHtml(u.department)}</td>
             <td class="py-3 px-4">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${u.role === 'admin' ? 'bg-slate-900 text-white' : 'bg-brand-50 text-brand-700 border border-brand-200'}">
-                ${escapeHtml(u.role)}
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${roleBadgeCls}">
+                ${roleLabel}
               </span>
             </td>
             <td class="py-3 px-4 font-semibold text-slate-800">${count}</td>
-            <td class="py-3 px-4 text-right">
-              ${isSelf ? '<span class="text-[11px] text-slate-400">Active Session</span>' : `
-                <button type="button" onclick="toggleUserRole('${u.id}')" class="px-2.5 py-1 rounded-lg border border-slate-300 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 cursor-pointer">
-                  Switch to ${u.role === 'admin' ? 'Teacher' : 'Admin'}
-                </button>
-              `}
-            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">${actionsHtml}</td>
           </tr>
         `;
       }).join('');
-    }
-
-    async function toggleUserRole(userId) {
-      const idx = usersList.findIndex(u => u.id === userId);
-      if (idx === -1) return;
-      const user = usersList[idx];
-      const newRole = user.role === 'admin' ? 'teacher' : 'admin';
-
-      const ok = await askConfirm(
-        'Change staff role?',
-        `${user.name} will become ${newRole === 'admin' ? 'an Administrator with full register and Drive control' : 'a Teacher with submission access only'}.`,
-        'Change Role'
-      );
-      if (!ok) return;
-
-      user.role = newRole;
-      saveStateToStorage();
-      if (isLiveCloudActive()) {
-        callCloudBackend({ action: 'updateUserRole', userId, role: newRole }).catch(() => {
-          showToast('Role changed on this device only — could not reach the school backend.', 'warning');
-        });
-      }
-      renderStaffDirectory();
-      showToast(`Updated ${user.name}'s role to ${newRole.toUpperCase()}.`, 'success');
     }
 
     function buildTableRowHtml(entry, isTeacherView) {
@@ -3164,7 +3324,8 @@ function jsonResponse(obj) {
         ? `<button type="button" onclick="openGalleryModal('${entry.id}', 2)" aria-label="Open remaining photos" class="w-9 h-11 rounded-lg bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 font-bold text-[11px] border border-slate-200 flex items-center justify-center cursor-pointer">+${photos.length - 2}</button>`
         : '';
 
-      const editBtnHtml = isTeacherView ? `
+      const canEdit = isTeacherView || isMasterAdmin();
+      const editBtnHtml = canEdit ? `
         <button type="button" onclick="editEntry('${entry.id}')" title="Edit Entry" aria-label="Edit entry" class="p-1.5 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition cursor-pointer">
           <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
         </button>
@@ -3233,6 +3394,10 @@ function jsonResponse(obj) {
       const entry = entries.find(e => e.id === entryId);
       if (!entry) return;
 
+      if (isMasterAdmin()) {
+        document.getElementById('view-teacher').classList.remove('hidden');
+      }
+
       document.getElementById('editing-entry-id').value = entry.id;
       document.getElementById('form-card-title').textContent = `Editing CCA Entry (Sl No. #${entry.slNo})`;
       document.getElementById('field-slno').value = entry.slNo;
@@ -3259,7 +3424,7 @@ function jsonResponse(obj) {
 
       const ok = await askConfirm(
         'Delete this register entry?',
-        `"${target.name}" (Sl No. #${target.slNo}) will be removed from the CCA register. Photos already saved in Google Drive stay in the Drive folder. This cannot be undone.`,
+        `"${target.name}" (Sl No. #${target.slNo}) will be removed from the CCA register. Photos already saved in Google Drive stay in the Drive folder.`,
         'Delete Entry'
       );
       if (!ok) return;
@@ -3365,7 +3530,6 @@ function jsonResponse(obj) {
         csvRows.push(row.map(csvEscape).join(','));
       });
 
-      // The BOM makes Excel read the file as UTF-8 so names and symbols display correctly.
       const blob = new Blob(['\uFEFF' + csvRows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -3391,7 +3555,7 @@ function jsonResponse(obj) {
         entries = entries.map(e => ({ ...e, driveFolder: driveConfig.folderName }));
         saveStateToStorage();
         renderTables();
-        showToast(`All records updated for "${driveConfig.folderName}" (Local Demo Mode — nothing is sent to Google).`, 'success');
+        showToast(`All records updated for "${driveConfig.folderName}" (Local Demo Mode).`, 'success');
       }, 800);
     }
 
@@ -3425,7 +3589,6 @@ function jsonResponse(obj) {
         .replace(/'/g, '&#039;');
     }
 
-    // Quotes a CSV cell and neutralises spreadsheet formulas (cells starting with = + - @).
     function csvEscape(val) {
       let s = String(val ?? '');
       if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
