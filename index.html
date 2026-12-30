@@ -1302,6 +1302,9 @@
     const YEARLY_MASTER_SHEET = `CCA_Master_Register_${CURRENT_ARCHIVE_YEAR}.gsheet`;
     const YEARLY_MASTER_FOLDER_ID = `1x9KpL2mN8qR_CCA${CURRENT_ARCHIVE_YEAR}`;
 
+    const APP_VERSION = '2026.12.v1'; // Bump this whenever you push a major update (e.g., '2026.12.v2')
+    const STORAGE_KEY_APP_VERSION = 'cca_portal_app_version';
+    
     const STORAGE_KEY_ENTRIES = 'cca_portal_entries_v3';
     const STORAGE_KEY_DRIVE = 'cca_portal_drive_config_v3';
     const STORAGE_KEY_USERS = 'cca_portal_users_v3';
@@ -1328,6 +1331,38 @@
 const SHEET_EVENTS = 'CCA_Register';
 const SHEET_USERS = 'Staff_Directory';
 const SHEET_CONFIG = 'Drive_Config';
+
+
+function enforceAppVersion() {
+  try {
+    const savedVersion = localStorage.getItem(STORAGE_KEY_APP_VERSION);
+    if (savedVersion === APP_VERSION) return;
+
+    // Preserve any entries that failed to upload to Google Drive earlier
+    let unsyncedEntries = [];
+    try {
+      const oldEntries = JSON.parse(localStorage.getItem(STORAGE_KEY_ENTRIES) || '[]');
+      unsyncedEntries = Array.isArray(oldEntries) ? oldEntries.filter(e => e.pendingSync) : [];
+    } catch (e) {}
+
+    // Clear stale cached users, config, and session so fresh defaults + cloud data load cleanly
+    localStorage.removeItem(STORAGE_KEY_USERS);
+    localStorage.removeItem(STORAGE_KEY_DRIVE);
+    localStorage.removeItem(STORAGE_KEY_SESSION);
+    sessionStorage.removeItem(STORAGE_KEY_SESSION);
+
+    if (unsyncedEntries.length > 0) {
+      localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(unsyncedEntries));
+    } else {
+      localStorage.removeItem(STORAGE_KEY_ENTRIES);
+    }
+
+    localStorage.setItem(STORAGE_KEY_APP_VERSION, APP_VERSION);
+  } catch (e) {
+    // Ignore if browser blocks localStorage (e.g., strict private mode)
+  }
+}
+
 
 function doGet(e) {
   return handleRequest({ action: (e && e.parameter && e.parameter.action) || 'syncAll' });
@@ -1754,6 +1789,10 @@ function jsonResponse(obj) {
     // ==================== INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', async () => {
       lucide.createIcons();
+      enforceAppVersion(); // <-- Add this line before loadStateFromStorage()
+      loadStateFromStorage();
+      applySavedSchoolLogo();
+      
       loadStateFromStorage();
       applySavedSchoolLogo();
       const gasTextarea = document.getElementById('gas-backend-code');
