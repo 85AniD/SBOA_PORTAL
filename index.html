@@ -120,8 +120,8 @@
                 <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
               </div>
               <div>
-                <span class="font-semibold text-white block">Dynamic Google Drive Routing</span>
-                <span class="text-slate-300">Admins configure or switch target Drive folders &amp; master sheets anytime.</span>
+                <span class="font-semibold text-white block">Academic Session Routing (Apr–Mar)</span>
+                <span class="text-slate-300">Events auto-file by session (2026-27, 2027-28…) and month in Google Drive.</span>
               </div>
             </div>
 
@@ -144,7 +144,7 @@
             <span>Active Drive:</span>
           </div>
           <span id="auth-drive-target-label" class="font-mono text-[11px] font-semibold text-brand-200 truncate max-w-[190px]">
-            CCA_2026_Master_Archive
+            CCA_2026-27_Master_Archive
           </span>
         </div>
       </div>
@@ -613,7 +613,7 @@
               <span>Drive Target:</span>
             </div>
             <span id="nav-drive-folder" class="font-semibold text-slate-800 truncate max-w-[160px] sm:max-w-[220px]" title="Active Google Drive Folder">
-              CCA_2026_Master_Archive
+              CCA_2026-27_Master_Archive
             </span>
             <span id="nav-drive-mode" class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-white text-[10px] font-semibold text-slate-600 border border-slate-200">
               Demo Sync
@@ -671,7 +671,7 @@
             <div class="text-brand-100">Active Google Drive Destination</div>
             <div class="font-semibold text-sm flex items-center gap-1.5">
               <i data-lucide="folder-check" class="w-4 h-4 text-emerald-300"></i>
-              <span id="banner-drive-folder">CCA_2026_Master_Archive</span>
+              <span id="banner-drive-folder">CCA_2026-27_Master_Archive</span>
             </div>
             <div class="text-brand-200 text-[11px]" id="banner-drive-account">admin.cca@schoolportal.edu</div>
           </div>
@@ -730,7 +730,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
               <div class="lg:col-span-2">
                 <label for="field-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Name of the Activity / Event <span class="text-rose-500">*</span></label>
-                <input type="text" id="field-name" required placeholder="e.g., Inter-House English Debate Competition 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" />
+                <input type="text" id="field-name" required placeholder="e.g., Inter-House English Debate Competition 2026-27" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none" />
               </div>
 
               <div>
@@ -872,7 +872,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs text-slate-500 font-medium">Storage Destination</p>
-              <p id="stat-drive-name" class="text-sm font-bold text-slate-900 truncate">CCA_2026_Master_Archive</p>
+              <p id="stat-drive-name" class="text-sm font-bold text-slate-900 truncate">CCA_2026-27_Master_Archive</p>
               <p class="text-[11px] text-emerald-600 font-medium mt-0.5 flex items-center gap-1">
                 <i data-lucide="check-circle-2" class="w-3 h-3"></i> Connected
               </p>
@@ -957,7 +957,7 @@
 
               <div>
                 <label for="drive-folder-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Target Drive Folder Name <span class="text-rose-500">*</span></label>
-                <input type="text" id="drive-folder-name" required placeholder="e.g., CCA_2026_Master_Archive" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
+                <input type="text" id="drive-folder-name" required placeholder="e.g., CCA_2026-27_Master_Archive" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
               </div>
 
               <div>
@@ -967,7 +967,7 @@
 
               <div>
                 <label for="drive-sheet-name" class="block text-xs font-semibold text-slate-700 mb-1.5">Master Table / Sheet File Name <span class="text-rose-500">*</span></label>
-                <input type="text" id="drive-sheet-name" required placeholder="CCA_Master_Register_2026.gsheet" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
+                <input type="text" id="drive-sheet-name" required placeholder="CCA_Master_Register_2026-27.gsheet" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
               </div>
             </div>
 
@@ -976,6 +976,7 @@
               <div>
                 <label for="drive-subfolder-rule" class="block text-xs font-semibold text-slate-700 mb-1.5">Photo Subfolder Auto-Organization Rule</label>
                 <select id="drive-subfolder-rule" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+                  <option value="By Academic Session & Month (e.g., 2026-27 / 04_April)">By Academic Session &amp; Month (e.g., 2026-27 / 04_April)</option>
                   <option value="By Activity Name & Date (e.g., 2026-08-14_Elocution)">By Activity Name &amp; Date (e.g., 2026-08-14_Elocution)</option>
                   <option value="By CCA Category (Literary / Cultural / Sports / Club / Service)">By CCA Category (Literary / Cultural / Sports / Club / Service)</option>
                   <option value="By Teacher in Charge">By Teacher in Charge</option>
@@ -1016,7 +1017,7 @@
               <div class="flex flex-wrap items-center gap-2 text-xs">
                 <span class="text-slate-500 font-medium">Quick Switch Folder:</span>
                 <button type="button" id="preset-annual-btn" onclick="applyAnnualMasterPreset()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition cursor-pointer">
-                  2026 Master Archive
+                  2026-27 Master Archive
                 </button>
                 <button type="button" onclick="applyFolderPreset('CCA_Term2_Cultural_Sports', '1z7WqP4vT3mB_Term2', 'CCA_Term2_Register.gsheet')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition cursor-pointer">
                   Term-2 Cultural &amp; Sports
@@ -1055,7 +1056,7 @@
                 <h3 class="text-base font-bold text-slate-900">Master CCA Activity Register</h3>
                 <span id="admin-filtered-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700">0 Records</span>
               </div>
-              <p class="text-xs text-slate-500 mt-0.5">Complete school-wide record synced with <span id="table-drive-ref" class="font-semibold text-slate-700">CCA_2026_Master_Archive</span>.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Complete school-wide record synced with <span id="table-drive-ref" class="font-semibold text-slate-700">CCA_2026-27_Master_Archive</span>.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -1197,8 +1198,8 @@
             </div>
             <div>
               <div class="text-xs font-semibold text-emerald-800 uppercase tracking-wide">Target Google Drive Destination</div>
-              <div class="text-sm font-bold text-slate-900" id="preview-drive-folder">CCA_2026_Master_Archive</div>
-              <div class="text-xs text-slate-600">Sheet: <span id="preview-drive-sheet" class="font-medium">CCA_Master_Register_2026.gsheet</span> • Account: <span id="preview-drive-email">admin.cca@schoolportal.edu</span></div>
+              <div class="text-sm font-bold text-slate-900" id="preview-drive-folder">CCA_2026-27_Master_Archive</div>
+              <div class="text-xs text-slate-600">Sheet: <span id="preview-drive-sheet" class="font-medium">CCA_Master_Register_2026-27.gsheet</span> • Account: <span id="preview-drive-email">admin.cca@schoolportal.edu</span></div>
             </div>
           </div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-emerald-300 text-emerald-700 text-xs font-semibold self-start sm:self-center">
@@ -1296,15 +1297,24 @@
     // ==================== SCHOOL DEPLOYMENT SETTING ====================
     const BUILT_IN_GAS_URL = 'https://script.google.com/macros/s/AKfycbxZcj_htP35aCnzQXF3OUJaE87BFGlpS3nAEN8Dv_teFTV63IADkEPhkdXxZ1Q3Oe1t/exec';
 
-    // ==================== STATE & DEFAULT DATA ====================
-    const CURRENT_ARCHIVE_YEAR = new Date().getFullYear();
-    const YEARLY_MASTER_FOLDER = `CCA_${CURRENT_ARCHIVE_YEAR}_Master_Archive`;
-    const YEARLY_MASTER_SHEET = `CCA_Master_Register_${CURRENT_ARCHIVE_YEAR}.gsheet`;
-    const YEARLY_MASTER_FOLDER_ID = `1x9KpL2mN8qR_CCA${CURRENT_ARCHIVE_YEAR}`;
+    // ==================== ACADEMIC SESSION HELPER (APR – MAR) ====================
+    function getAcademicSession(dateInput) {
+      const d = dateInput ? new Date(dateInput) : new Date();
+      const year = isNaN(d.getTime()) ? new Date().getFullYear() : d.getFullYear();
+      const month = isNaN(d.getTime()) ? new Date().getMonth() + 1 : d.getMonth() + 1;
+      const startYear = month >= 4 ? year : year - 1;
+      return `${startYear}-${String(startYear + 1).slice(-2)}`;
+    }
 
-    const APP_VERSION = '2026.12.v1'; // Bump this whenever you push a major update (e.g., '2026.12.v2')
+    // ==================== STATE & DEFAULT DATA ====================
+    const CURRENT_ACADEMIC_SESSION = getAcademicSession();
+    const CURRENT_ARCHIVE_YEAR = CURRENT_ACADEMIC_SESSION;
+    const YEARLY_MASTER_FOLDER = `CCA_${CURRENT_ACADEMIC_SESSION}_Master_Archive`;
+    const YEARLY_MASTER_SHEET = `CCA_Master_Register_${CURRENT_ACADEMIC_SESSION}.gsheet`;
+    const YEARLY_MASTER_FOLDER_ID = `1x9KpL2mN8qR_CCA${CURRENT_ACADEMIC_SESSION.replace('-', '')}`;
+
+    const APP_VERSION = '2027.01.v1';
     const STORAGE_KEY_APP_VERSION = 'cca_portal_app_version';
-    
     const STORAGE_KEY_ENTRIES = 'cca_portal_entries_v3';
     const STORAGE_KEY_DRIVE = 'cca_portal_drive_config_v3';
     const STORAGE_KEY_USERS = 'cca_portal_users_v3';
@@ -1320,49 +1330,18 @@
       folderName: YEARLY_MASTER_FOLDER,
       folderId: YEARLY_MASTER_FOLDER_ID,
       sheetName: YEARLY_MASTER_SHEET,
-      subfolderRule: `By Activity Name & Date (e.g., ${CURRENT_ARCHIVE_YEAR}-08-14_Elocution)`,
+      subfolderRule: `By Academic Session & Month (e.g., ${CURRENT_ACADEMIC_SESSION} / 04_April)`,
       gasWebAppUrl: ''
     };
 
     const GOOGLE_APPS_SCRIPT_TEMPLATE = `/**
  * SCHOOL CCA EVENT PORTAL — GOOGLE APPS SCRIPT BACKEND
- * Stores Staff Accounts, 11-Column Master CCA Register, and Event Photos in Google Drive.
+ * Stores Staff Accounts, 11-Column Master CCA Register, and Event Photos in Google Drive
+ * organized by Academic Session (2026-27, 2027-28...) and Month (04_April to 03_March).
  */
 const SHEET_EVENTS = 'CCA_Register';
 const SHEET_USERS = 'Staff_Directory';
 const SHEET_CONFIG = 'Drive_Config';
-
-
-function enforceAppVersion() {
-  try {
-    const savedVersion = localStorage.getItem(STORAGE_KEY_APP_VERSION);
-    if (savedVersion === APP_VERSION) return;
-
-    // Preserve any entries that failed to upload to Google Drive earlier
-    let unsyncedEntries = [];
-    try {
-      const oldEntries = JSON.parse(localStorage.getItem(STORAGE_KEY_ENTRIES) || '[]');
-      unsyncedEntries = Array.isArray(oldEntries) ? oldEntries.filter(e => e.pendingSync) : [];
-    } catch (e) {}
-
-    // Clear stale cached users, config, and session so fresh defaults + cloud data load cleanly
-    localStorage.removeItem(STORAGE_KEY_USERS);
-    localStorage.removeItem(STORAGE_KEY_DRIVE);
-    localStorage.removeItem(STORAGE_KEY_SESSION);
-    sessionStorage.removeItem(STORAGE_KEY_SESSION);
-
-    if (unsyncedEntries.length > 0) {
-      localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(unsyncedEntries));
-    } else {
-      localStorage.removeItem(STORAGE_KEY_ENTRIES);
-    }
-
-    localStorage.setItem(STORAGE_KEY_APP_VERSION, APP_VERSION);
-  } catch (e) {
-    // Ignore if browser blocks localStorage (e.g., strict private mode)
-  }
-}
-
 
 function doGet(e) {
   return handleRequest({ action: (e && e.parameter && e.parameter.action) || 'syncAll' });
@@ -1561,6 +1540,36 @@ function handleRequest(data) {
   }
 }
 
+function getAcademicSessionFromDate(isoDate) {
+  if (!isoDate || String(isoDate).indexOf('-') === -1) {
+    var now = new Date();
+    var sy = (now.getMonth() + 1) >= 4 ? now.getFullYear() : now.getFullYear() - 1;
+    return sy + '-' + String(sy + 1).slice(-2);
+  }
+  var parts = String(isoDate).split('-');
+  var year = Number(parts[0]);
+  var month = Number(parts[1]);
+  var startYear = month >= 4 ? year : year - 1;
+  return startYear + '-' + String(startYear + 1).slice(-2);
+}
+
+function getAcademicMonthFolder(isoDate) {
+  var months = [
+    '', '01_January', '02_February', '03_March',
+    '04_April', '05_May', '06_June',
+    '07_July', '08_August', '09_September',
+    '10_October', '11_November', '12_December'
+  ];
+  var parts = String(isoDate || '').split('-');
+  var m = Number(parts[1]) || (new Date().getMonth() + 1);
+  return months[m] || '04_April';
+}
+
+function getOrCreateSubfolder(parent, name) {
+  var existing = parent.getFoldersByName(name);
+  return existing.hasNext() ? existing.next() : parent.createFolder(name);
+}
+
 function getOrCreateTargetFolder(cfg, entry) {
   var rootFolder = null;
   var cleanId = extractFolderId(cfg.folderId);
@@ -1568,24 +1577,30 @@ function getOrCreateTargetFolder(cfg, entry) {
     try { rootFolder = DriveApp.getFolderById(cleanId); } catch (e) {}
   }
   if (!rootFolder) {
-    var name = cfg.folderName || 'CCA_${CURRENT_ARCHIVE_YEAR}_Master_Archive';
-    var existing = DriveApp.getFoldersByName(name);
-    rootFolder = existing.hasNext() ? existing.next() : DriveApp.createFolder(name);
+    var defaultName = cfg.folderName || 'SBOA_CCA_PORTAL';
+    var existing = DriveApp.getFoldersByName(defaultName);
+    rootFolder = existing.hasNext() ? existing.next() : DriveApp.createFolder(defaultName);
   }
+
+  var sessionName = getAcademicSessionFromDate(entry.from);
+  var sessionFolder = getOrCreateSubfolder(rootFolder, sessionName);
+
   var rule = cfg.subfolderRule || '';
-  var subName = '';
+  if (rule.indexOf('Academic Session & Month') !== -1) {
+    var monthFolder = getOrCreateSubfolder(sessionFolder, getAcademicMonthFolder(entry.from));
+    var eventName = entry.from + '_' + entry.name.replace(/[^a-zA-Z0-9 _-]/g, '').substring(0, 40);
+    return getOrCreateSubfolder(monthFolder, eventName);
+  }
   if (rule.indexOf('Activity Name') !== -1) {
-    subName = entry.from + '_' + entry.name.replace(/[^a-zA-Z0-9 _-]/g, '').substring(0, 40);
-  } else if (rule.indexOf('CCA Category') !== -1) {
-    subName = entry.type;
-  } else if (rule.indexOf('Teacher') !== -1) {
-    subName = entry.teacher;
+    return getOrCreateSubfolder(sessionFolder, entry.from + '_' + entry.name.replace(/[^a-zA-Z0-9 _-]/g, '').substring(0, 40));
   }
-  if (subName) {
-    var subs = rootFolder.getFoldersByName(subName);
-    return subs.hasNext() ? subs.next() : rootFolder.createFolder(subName);
+  if (rule.indexOf('CCA Category') !== -1) {
+    return getOrCreateSubfolder(sessionFolder, entry.type);
   }
-  return rootFolder;
+  if (rule.indexOf('Teacher') !== -1) {
+    return getOrCreateSubfolder(sessionFolder, entry.teacher);
+  }
+  return sessionFolder;
 }
 
 function extractFolderId(val) {
@@ -1688,8 +1703,8 @@ function jsonResponse(obj) {
       {
         id: 'evt-101',
         slNo: 1,
-        from: `${CURRENT_ARCHIVE_YEAR}-08-14`,
-        to: `${CURRENT_ARCHIVE_YEAR}-08-14`,
+        from: '2026-08-14',
+        to: '2026-08-14',
         name: 'Inter-House Patriotic Elocution & Symposium',
         theme: 'Viksit Bharat & Youth Leadership: Fostering civic responsibility and articulate expression among senior secondary students.',
         type: 'Literary',
@@ -1699,7 +1714,7 @@ function jsonResponse(obj) {
         teacher: 'Mrs. Ananya Sharma',
         submittedByEmail: 'ananya.sharma@schoolportal.edu',
         driveFolder: YEARLY_MASTER_FOLDER,
-        syncedAt: `${CURRENT_ARCHIVE_YEAR}-08-14 03:20 PM`,
+        syncedAt: '2026-08-14 03:20 PM',
         photos: [
           {
             name: 'elocution_stage_01.jpg',
@@ -1714,8 +1729,8 @@ function jsonResponse(obj) {
       {
         id: 'evt-102',
         slNo: 2,
-        from: `${CURRENT_ARCHIVE_YEAR}-09-05`,
-        to: `${CURRENT_ARCHIVE_YEAR}-09-06`,
+        from: '2026-09-05',
+        to: '2026-09-06',
         name: 'Annual STEM & Robotics Innovation Expo',
         theme: 'Sustainable Smart Cities: Applying IoT, renewable energy, and coding to solve local environmental challenges.',
         type: 'Club',
@@ -1725,7 +1740,7 @@ function jsonResponse(obj) {
         teacher: 'Mr. Aniruddha Das',
         submittedByEmail: 'aniruddha.das@schoolportal.edu',
         driveFolder: YEARLY_MASTER_FOLDER,
-        syncedAt: `${CURRENT_ARCHIVE_YEAR}-09-06 04:45 PM`,
+        syncedAt: '2026-09-06 04:45 PM',
         photos: [
           {
             name: 'robotics_expo_01.jpg',
@@ -1744,8 +1759,8 @@ function jsonResponse(obj) {
       {
         id: 'evt-103',
         slNo: 3,
-        from: `${CURRENT_ARCHIVE_YEAR}-10-18`,
-        to: `${CURRENT_ARCHIVE_YEAR}-10-19`,
+        from: '2026-10-18',
+        to: '2026-10-19',
         name: 'Autumn Cultural Fest & Folk Dance Ensemble',
         theme: 'Unity in Diversity: Celebrating indigenous folk traditions, classical music, and regional heritage of India.',
         type: 'Cultural',
@@ -1755,7 +1770,7 @@ function jsonResponse(obj) {
         teacher: 'Ms. Priya Nair',
         submittedByEmail: 'priya.nair@schoolportal.edu',
         driveFolder: YEARLY_MASTER_FOLDER,
-        syncedAt: `${CURRENT_ARCHIVE_YEAR}-10-19 05:10 PM`,
+        syncedAt: '2026-10-19 05:10 PM',
         photos: [
           {
             name: 'cultural_dance_01.jpg',
@@ -1777,6 +1792,33 @@ function jsonResponse(obj) {
     let confirmResolver = null;
     let pendingDeviceVerifyUserId = null;
 
+    // ==================== VERSION CHECK (AUTO CACHE RESET) ====================
+    function enforceAppVersion() {
+      try {
+        const savedVersion = localStorage.getItem(STORAGE_KEY_APP_VERSION);
+        if (savedVersion === APP_VERSION) return;
+
+        let unsyncedEntries = [];
+        try {
+          const oldEntries = JSON.parse(localStorage.getItem(STORAGE_KEY_ENTRIES) || '[]');
+          unsyncedEntries = Array.isArray(oldEntries) ? oldEntries.filter(e => e.pendingSync) : [];
+        } catch (e) {}
+
+        localStorage.removeItem(STORAGE_KEY_USERS);
+        localStorage.removeItem(STORAGE_KEY_DRIVE);
+        localStorage.removeItem(STORAGE_KEY_SESSION);
+        sessionStorage.removeItem(STORAGE_KEY_SESSION);
+
+        if (unsyncedEntries.length > 0) {
+          localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(unsyncedEntries));
+        } else {
+          localStorage.removeItem(STORAGE_KEY_ENTRIES);
+        }
+
+        localStorage.setItem(STORAGE_KEY_APP_VERSION, APP_VERSION);
+      } catch (e) {}
+    }
+
     // ==================== ROLE HELPERS ====================
     function isMasterAdmin(user = currentUser) {
       return Boolean(user && user.role === 'master_admin');
@@ -1789,10 +1831,7 @@ function jsonResponse(obj) {
     // ==================== INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', async () => {
       lucide.createIcons();
-      enforceAppVersion(); // <-- Add this line before loadStateFromStorage()
-      loadStateFromStorage();
-      applySavedSchoolLogo();
-      
+      enforceAppVersion();
       loadStateFromStorage();
       applySavedSchoolLogo();
       const gasTextarea = document.getElementById('gas-backend-code');
@@ -1908,8 +1947,13 @@ function jsonResponse(obj) {
         const cloudConfig = data.config || {};
         driveConfig = { ...driveConfig, ...cloudConfig, mode: 'live', gasWebAppUrl: targetUrl };
 
-        if (Array.isArray(data.users) && data.users.length > 0) {
-          const merged = [...usersList];
+        if (Array.isArray(data.users)) {
+          const merged = [...DEFAULT_USERS];
+          usersList.forEach(lu => {
+            const idx = merged.findIndex(m => m.id === lu.id || String(m.email).toLowerCase() === String(lu.email).toLowerCase());
+            if (idx >= 0) merged[idx] = lu;
+            else merged.push(lu);
+          });
           data.users.forEach(cu => {
             const idx = merged.findIndex(m => m.id === cu.id || String(m.email).toLowerCase() === String(cu.email).toLowerCase());
             if (idx >= 0) merged[idx] = cu;
@@ -1928,6 +1972,9 @@ function jsonResponse(obj) {
         saveStateToStorage();
         syncDriveUI();
         renderTables();
+        if (document.getElementById('admin-panel-staff') && !document.getElementById('admin-panel-staff').classList.contains('hidden')) {
+          renderStaffDirectory();
+        }
         if (showFeedback) showToast(`Synced ${entries.length} CCA events & ${usersList.length} staff profiles from Google Cloud!`, 'success');
         return true;
       } catch (err) {
@@ -1988,11 +2035,11 @@ function jsonResponse(obj) {
         driveConfig = { ...DEFAULT_DRIVE_CONFIG };
       }
 
-      if (/^CCA_\d{4}_Master_Archive$/.test(driveConfig.folderName) && driveConfig.folderName !== YEARLY_MASTER_FOLDER) {
+      if (/^CCA_\d{4}(-\d{2})?_Master_Archive$/.test(driveConfig.folderName) && driveConfig.folderName !== YEARLY_MASTER_FOLDER) {
         driveConfig.folderName = YEARLY_MASTER_FOLDER;
         driveConfig.folderId = YEARLY_MASTER_FOLDER_ID;
       }
-      if (/^CCA_Master_Register_\d{4}\.gsheet$/.test(driveConfig.sheetName) && driveConfig.sheetName !== YEARLY_MASTER_SHEET) {
+      if (/^CCA_Master_Register_\d{4}(-\d{2})?\.gsheet$/.test(driveConfig.sheetName) && driveConfig.sheetName !== YEARLY_MASTER_SHEET) {
         driveConfig.sheetName = YEARLY_MASTER_SHEET;
       }
 
@@ -2008,7 +2055,6 @@ function jsonResponse(obj) {
         usersList = [...DEFAULT_USERS];
       }
 
-      // Ensure the single Master Admin account always exists with master_admin role
       const masterIdx = usersList.findIndex(u => u.id === 'anid-master-1' || String(u.email).toLowerCase() === 'aniruddha@sboaschool.edu.in');
       if (masterIdx >= 0) {
         usersList[masterIdx].role = 'master_admin';
@@ -2337,7 +2383,6 @@ function jsonResponse(obj) {
       enterAuthenticatedWorkspace(user, false);
     }
 
-    // Staff Registration (Teachers only)
     async function handleStaffRegisterSubmit(event) {
       event.preventDefault();
       const name = document.getElementById('reg-name').value.trim();
@@ -2399,7 +2444,6 @@ function jsonResponse(obj) {
       enterAuthenticatedWorkspace(newUser, false);
     }
 
-    // Separate Admin Registration (regular admin only; master_admin cannot be self-registered)
     async function handleAdminRegisterSubmit(event) {
       event.preventDefault();
       const name = document.getElementById('admin-reg-name').value.trim();
@@ -2734,7 +2778,7 @@ function jsonResponse(obj) {
       document.getElementById('table-drive-ref').textContent = `${driveConfig.folderName} (${driveConfig.sheetName})`;
       document.getElementById('auth-drive-target-label').textContent = driveConfig.folderName;
       const presetAnnualBtn = document.getElementById('preset-annual-btn');
-      if (presetAnnualBtn) presetAnnualBtn.textContent = `${CURRENT_ARCHIVE_YEAR} Master Archive`;
+      if (presetAnnualBtn) presetAnnualBtn.textContent = `${CURRENT_ACADEMIC_SESSION} Master Archive`;
 
       document.getElementById('drive-account-email').value = driveConfig.accountEmail;
       document.getElementById('drive-folder-name').value = driveConfig.folderName;
