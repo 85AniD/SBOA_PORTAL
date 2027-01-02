@@ -948,6 +948,19 @@
               </div>
               <!-- Permanent Drive Folder Verification Status Badge -->
               <div id="drive-verify-badge" class="hidden flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold"></div>
+              <!-- SBOA_PORTAL.json Live Preview Card -->
+              <div id="sboa-json-card" class="hidden rounded-xl border border-brand-200 bg-white overflow-hidden">
+                <div class="px-3.5 py-2 bg-brand-50 border-b border-brand-200 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 text-xs font-bold text-brand-900">
+                    <i data-lucide="file-json" class="w-4 h-4 text-brand-600"></i>
+                    <span>SBOA_PORTAL.json (Live from Google Drive)</span>
+                  </div>
+                  <button type="button" onclick="loadSboaPortalJson(true)" class="text-[11px] font-semibold text-brand-700 hover:underline cursor-pointer">
+                    Refresh &amp; Auto-Fill
+                  </button>
+                </div>
+                <div id="sboa-json-fields" class="p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+              </div>
             </div>
 
             <!-- Core Google Drive Destination Fields -->
@@ -1312,6 +1325,7 @@
   <script>
     // ==================== SCHOOL DEPLOYMENT SETTING ====================
     const BUILT_IN_GAS_URL = 'https://script.google.com/macros/s/AKfycbxZcj_htP35aCnzQXF3OUJaE87BFGlpS3nAEN8Dv_teFTV63IADkEPhkdXxZ1Q3Oe1t/exec';
+    const SBOA_PORTAL_JSON_URL = 'https://script.google.com/macros/s/AKfycbx7PmyCNxLYyi8pTQJ3659L-Tgvu-HNZ9pe7r4Pw8tq8skJyg4cBXYYvRoWMN8tGvCh/exec';
 
     // ==================== ACADEMIC SESSION HELPER (APR – MAR) ====================
     function getAcademicSession(dateInput) {
@@ -1329,7 +1343,7 @@
     const YEARLY_MASTER_SHEET = 'SBOA_CCA_Master_Database.gsheet';
     const YEARLY_MASTER_FOLDER_ID = '1-ACfpvBs4hXoCf7yjL2xESsN30WPwF8b';
 
-    const APP_VERSION = '2027.01.v6';
+    const APP_VERSION = '2027.01.v8';
     const STORAGE_KEY_APP_VERSION = 'cca_portal_app_version';
     const STORAGE_KEY_ENTRIES = 'cca_portal_entries_v3';
     const STORAGE_KEY_DRIVE = 'cca_portal_drive_config_v3';
@@ -1876,6 +1890,8 @@ function jsonResponse(obj) {
         await testAndPullFromCloud(false);
         lucide.createIcons();
       }
+
+      await loadSboaPortalJson(false);
     });
 
     document.addEventListener('keydown', (ev) => {
@@ -2045,6 +2061,147 @@ function jsonResponse(obj) {
         showToast('Could not reach the Apps Script backend. Check the URL and deployment access ("Anyone"). Showing local data.', 'error');
       }
       return false;
+    }
+
+    function renderSboaPortalJson(data) {
+      const card = document.getElementById('sboa-json-card');
+      const grid = document.getElementById('sboa-json-fields');
+      if (!card || !grid) return;
+
+      if (!data || typeof data !== 'object') {
+        card.classList.add('hidden');
+        return;
+      }
+
+      const entriesList = Object.entries(data);
+      if (entriesList.length === 0) {
+        card.classList.add('hidden');
+        return;
+      }
+
+      grid.innerHTML = entriesList.map(([key, value]) => {
+        const label = key
+          .replace(/([A-Z])/g, ' $1')
+          .replace(/[_-]+/g, ' ')
+          .replace(/^\w/, c => c.toUpperCase());
+
+        const formatted = (value !== null && typeof value === 'object')
+          ? `<pre class="mt-1 p-2 rounded-lg bg-slate-50 border border-slate-200 font-mono text-[10px] text-slate-700 overflow-x-auto">${escapeHtml(JSON.stringify(value, null, 2))}</pre>`
+          : `<div class="mt-0.5 font-semibold text-slate-900 break-words">${escapeHtml(String(value ?? '—'))}</div>`;
+
+        return `
+          <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">${escapeHtml(label)}</div>
+            ${formatted}
+          </div>
+        `;
+      }).join('');
+
+      card.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function applyPortalJsonToDriveSettings(data) {
+      if (!data || typeof data !== 'object') return false;
+
+      const pick = (...keys) => {
+        for (const k of keys) {
+          if (data[k] !== undefined && data[k] !== null && String(data[k]).trim() !== '') {
+            return String(data[k]).trim();
+          }
+        }
+        return '';
+      };
+
+      let updated = false;
+
+      const accountEmail = pick('accountEmail', 'account_email', 'email', 'driveEmail');
+      if (accountEmail) { driveConfig.accountEmail = accountEmail; updated = true; }
+
+      const folderName = pick('folderName', 'folder_name', 'driveFolder', 'targetFolder');
+      if (folderName) { driveConfig.folderName = folderName; updated = true; }
+
+      const folderIdRaw = pick('folderId', 'folder_id', 'driveFolderId', 'folderUrl', 'driveUrl');
+      if (folderIdRaw) { driveConfig.folderId = extractFolderId(folderIdRaw); updated = true; }
+
+      const sheetName = pick('sheetName', 'sheet_name', 'masterSheet', 'databaseName');
+      if (sheetName) { driveConfig.sheetName = sheetName; updated = true; }
+
+      const subfolderRule = pick('subfolderRule', 'subfolder_rule', 'organizationRule');
+      if (subfolderRule) { driveConfig.subfolderRule = subfolderRule; updated = true; }
+
+      const gasUrl = pick('gasWebAppUrl', 'gas_web_app_url', 'webAppUrl', 'scriptUrl');
+      if (gasUrl && isValidGasUrl(gasUrl)) {
+        driveConfig.gasWebAppUrl = gasUrl;
+        driveConfig.mode = 'live';
+        updated = true;
+      }
+
+      if (updated) {
+        saveStateToStorage();
+        syncDriveUI();
+      }
+      return updated;
+    }
+
+    async function loadSboaPortalJson(showFeedback = true) {
+      if (!SBOA_PORTAL_JSON_URL || !isValidGasUrl(SBOA_PORTAL_JSON_URL)) {
+        if (showFeedback) showToast('Please set a valid SBOA_PORTAL_JSON_URL ending with /exec.', 'warning');
+        return null;
+      }
+
+      try {
+        const res = await fetch(SBOA_PORTAL_JSON_URL);
+        const data = await res.json();
+
+        if (data && data.error) {
+          throw new Error(data.error);
+        }
+
+        console.log('Loaded SBOA_PORTAL.json:', data);
+        renderSboaPortalJson(data);
+
+        const applied = applyPortalJsonToDriveSettings(data);
+        if (showFeedback) {
+          showToast(
+            applied
+              ? 'Loaded SBOA_PORTAL.json & auto-filled Drive Settings!'
+              : 'Loaded SBOA_PORTAL.json from Google Drive!',
+            'success'
+          );
+        }
+        return data;
+      } catch (err) {
+        console.error('Failed to load SBOA_PORTAL.json:', err);
+        if (showFeedback) showToast(`Could not load SBOA_PORTAL.json: ${err.message}`, 'error');
+        return null;
+      }
+    }
+
+    async function saveSboaPortalJson(newConfig) {
+      if (!SBOA_PORTAL_JSON_URL || !isValidGasUrl(SBOA_PORTAL_JSON_URL)) {
+        return false;
+      }
+
+      try {
+        const res = await fetch(SBOA_PORTAL_JSON_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ data: newConfig })
+        });
+        const result = await res.json();
+        if (!result || result.status !== 'ok') {
+          throw new Error((result && result.message) || 'Failed to update SBOA_PORTAL.json');
+        }
+
+        if (result.data) {
+          renderSboaPortalJson(result.data);
+        }
+        return true;
+      } catch (err) {
+        console.error('Could not update SBOA_PORTAL.json:', err);
+        return false;
+      }
     }
 
     async function refreshStaffDirectoryFromCloud() {
@@ -2974,16 +3131,45 @@ function jsonResponse(obj) {
       saveStateToStorage();
       syncDriveUI();
 
+      const jsonPayload = {
+        accountEmail: driveConfig.accountEmail,
+        folderName: driveConfig.folderName,
+        folderId: driveConfig.folderId,
+        sheetName: driveConfig.sheetName,
+        subfolderRule: driveConfig.subfolderRule,
+        gasWebAppUrl: driveConfig.gasWebAppUrl,
+        jsonConfigUrl: SBOA_PORTAL_JSON_URL,
+        mode: driveConfig.mode
+      };
+
+      const savedJson = await saveSboaPortalJson(jsonPayload);
+
       if (isLiveCloudActive()) {
         try {
           await callCloudBackend({ action: 'saveConfig', config: driveConfig });
-          showToast(`Saved & synced Drive folder "${driveConfig.folderName}" to shared school Google Sheet!`, 'success');
+          showToast(
+            savedJson
+              ? `Saved "${driveConfig.folderName}" to both Google Sheet & SBOA_PORTAL.json!`
+              : `Saved to Google Sheet, but could not update SBOA_PORTAL.json.`,
+            savedJson ? 'success' : 'warning'
+          );
         } catch (e) {
-          showToast('Saved on this device, but could not reach the Apps Script URL.', 'warning');
+          showToast(
+            savedJson
+              ? 'Updated SBOA_PORTAL.json, but could not reach the main Apps Script URL.'
+              : 'Saved on this device, but could not reach the Apps Script URL.',
+            'warning'
+          );
         }
         return;
       }
-      showToast(`Google Drive target updated to "${driveConfig.folderName}".`, 'success');
+
+      showToast(
+        savedJson
+          ? `Google Drive target "${driveConfig.folderName}" updated locally & in SBOA_PORTAL.json.`
+          : `Google Drive target updated to "${driveConfig.folderName}".`,
+        'success'
+      );
     }
 
     function toggleDriveSettingsPanel() {
